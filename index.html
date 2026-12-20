@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRANTSY</title>
+<meta name="claude:search" content="Hub page for the BRANTSY brand from Tbilisi. A red poster-style page with big hand-drawn marker lettering, lightning bolts and tape labels that move as you scroll. Tiles lead to BRANTSY Studio, which builds scroll-animated websites, and BRANTSY Production for films and reels. Like a streetwear brand homepage or creator link hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Archivo:wght@400;600;800&family=Anton&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#d42a1c,#b8220f);--cream:#f6ecd6;--ink:#111;--blue:#8fd0ff;--mark:'Permanent Marker','Marker Felt',cursive;--tape:'Anton',Impact,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--red);color:var(--cream);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.mk{font-family:var(--mark);color:var(--cream);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;text-shadow:.06em .07em 0 var(--blue),.06em .07em 0 var(--ink);line-height:1.05;letter-spacing:.01em}
+.tape{display:inline-block;background:var(--ink);color:var(--cream);font-family:var(--tape);letter-spacing:.04em;padding:.15em .6em .1em;transform:rotate(-3deg);box-shadow:3px 3px 0 rgba(0,0,0,.25)}
+.bolt{position:absolute;width:var(--w,80px);pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+#top b{font-family:var(--mark);font-size:22px;font-weight:400}
+#top span{font-size:14px;opacity:.85}
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--blue);width:calc(var(--g,0)*100%);z-index:10}
+</style>
+<div id="bar"></div>
+<header id="top" class="band"><b class="mk">BRANTSY</b><span>Tbilisi</span></header>
+
+<style>
+#hero{height:190vh;position:relative}
+#hero .st{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
+#hero h1{margin:0;font-size:clamp(64px,19vw,300px);font-weight:400;transform:scale(calc(1 + var(--p,0)*.6)) rotate(calc(-4deg + var(--p,0)*6deg));will-change:transform}
+#hero .tape{position:absolute;font-size:clamp(20px,3.4vw,44px);left:50%;top:62%;transform:translateX(-10%) rotate(calc(-6deg + var(--p,0)*14deg))}
+#hero .bolt.a{--w:clamp(60px,11vw,150px);left:6%;top:14%;transform:translateY(calc(var(--p,0)*-40vh)) rotate(calc(-12deg + var(--p,0)*-30deg))}
+#hero .bolt.b{--w:clamp(50px,8vw,110px);right:8%;bottom:12%;transform:translateY(calc(var(--p,0)*30vh)) rotate(calc(18deg + var(--p,0)*40deg))}
+#hero .bolt.c{--w:clamp(36px,5vw,70px);right:22%;top:16%;transform:translateX(calc(var(--p,0)*20vw)) rotate(8deg)}
+#hero p{position:absolute;bottom:5%;margin:0;font-size:14px;opacity:.85}
+</style>
+<section id="hero" data-s="pin">
+  <div class="st">
+    <svg class="bolt a" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#8fd0ff" transform="translate(4 4)"/><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#f6ecd6" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg>
+    <svg class="bolt b" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#8fd0ff" transform="translate(4 4)"/><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#f6ecd6" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg>
+    <svg class="bolt c" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#111"/></svg>
+    <h1 class="mk">BRANTSY</h1>
+    <span class="tape">MADE IN TBILISI</span>
+    <p>Scroll ↓</p>
+  </div>
+</section>
+
+<style>
+#doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,3vw,32px);padding-block:clamp(40px,8vw,120px)}
+.door{position:relative;display:block;text-decoration:none;border:4px solid var(--ink);border-radius:18px;padding:clamp(22px,4vw,44px);min-height:clamp(320px,46vw,520px);overflow:hidden;box-shadow:10px 10px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.door:hover,.door:focus-visible{transform:translate(-4px,-4px);box-shadow:14px 14px 0 var(--ink);outline:none}
+.door.s{background:var(--ink);transform:translateX(calc((1 - var(--p,1))*-8vw)) rotate(calc((1 - var(--p,1))*-3deg))}
+.door.pr{background:var(--cream);color:var(--ink);transform:translateX(calc((1 - var(--p,1))*8vw)) rotate(calc((1 - var(--p,1))*3deg))}
+.door .tape{font-size:clamp(22px,3vw,34px)}
+.door.pr .tape{background:var(--red)}
+.door h2{margin:.5em 0 .2em;font-size:clamp(40px,6.4vw,84px);font-weight:400}
+.door p{margin:0;font-size:17px;max-width:30ch}
+.door .go{position:absolute;right:clamp(22px,4vw,44px);bottom:clamp(18px,3vw,36px);font-weight:800;font-size:18px}
+.door .bolt{--w:clamp(70px,10vw,130px);right:-10px;top:-6px;transform:rotate(calc(20deg + var(--p,0)*25deg))}
+.door.pr h2{color:var(--ink);-webkit-text-stroke:0;text-shadow:.05em .06em 0 var(--blue)}
+</style>
+<section id="doors" class="band" data-s="in">
+  <a class="door s" href="studio/index.html">
+    <svg class="bolt" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#d42a1c" stroke="#f6ecd6" stroke-width="4" stroke-linejoin="round"/></svg>
+    <span class="tape" style="background:var(--cream);color:var(--ink)">STUDIO</span>
+    <h2 class="mk">Websites that move</h2>
+    <p>Scroll-animated websites for Tbilisi businesses.</p>
+    <span class="go">Enter →</span>
+  </a>
+  <div class="door pr" aria-label="BRANTSY Production, page coming soon">
+    <svg class="bolt" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#111"/></svg>
+    <span class="tape">PRODUCTION</span>
+    <h2 class="mk">Films &amp; reels</h2>
+    <p>Short films, reels and apps under the BRANTSY name.</p>
+    <span class="go">Page coming soon</span>
+  </div>
+</section>
+
+<style>
+footer{border-top:4px solid var(--ink);padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px}
+</style>
+<footer class="band"><span>© 2026 BRANTSY · Tbilisi</span><span>brantsy.com</span></footer>
+
+<script>
+{
+const els=[...document.querySelectorAll('[data-s]')],root=document.documentElement;
+const tick=()=>{const vh=innerHeight;
+  for(const e of els){const r=e.getBoundingClientRect();
+    let p=e.dataset.s==='pin'?-r.top/Math.max(1,r.height-vh):(vh-r.top)/(vh*.8);
+    e.style.setProperty('--p',Math.min(1,Math.max(0,p)).toFixed(4));}
+  const m=root.scrollHeight-vh;root.style.setProperty('--g',m>0?(scrollY/m).toFixed(4):0);
+};
+let q=0;const on=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;tick()})}};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',on,{passive:true});addEventListener('resize',on);tick()}
+}
+</script>
+</body>
+</html>

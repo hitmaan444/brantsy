@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRANTSY Studio</title>
+<meta name="claude:search" content="Website for BRANTSY Studio, a Tbilisi web studio that builds scroll-animated websites for local businesses. Red poster-style page with marker lettering, lightning bolts and tape labels; a phone mock-up scrolls as you scroll, a work gallery slides sideways, then packages with prices and delivery times and a Facebook contact. Like a creative agency or portfolio landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Archivo:wght@400;600;800&family=Anton&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#d42a1c,#b8220f);--cream:#f6ecd6;--ink:#111;--blue:#8fd0ff;--mark:'Permanent Marker','Marker Felt',cursive;--tape:'Anton',Impact,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--red);color:var(--cream);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.mk{font-family:var(--mark);font-weight:400;color:var(--cream);-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;text-shadow:.06em .07em 0 var(--blue),.06em .07em 0 var(--ink);line-height:1.05}
+.tape{display:inline-block;background:var(--ink);color:var(--cream);font-family:var(--tape);letter-spacing:.04em;padding:.15em .6em .1em;transform:rotate(-3deg);box-shadow:3px 3px 0 rgba(0,0,0,.25)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--ink);color:var(--cream);border-radius:999px;font-weight:800;text-decoration:none;box-shadow:4px 4px 0 var(--blue);transition:transform .15s}
+.btn:hover,.btn:focus-visible{transform:translate(-2px,-2px);outline:3px solid var(--cream);outline-offset:2px}
+.bolt{position:absolute;width:var(--w,80px);pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--blue);width:calc(var(--g,0)*100%);z-index:10}
+#top{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:16px;padding-block:12px;background:color-mix(in srgb,var(--red) 88%,transparent);backdrop-filter:blur(6px)}
+#top .logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+#top .logo b{font-family:var(--mark);font-weight:400;font-size:24px}
+#top .logo .tape{font-size:14px}
+#top nav{margin-left:auto;display:flex;gap:18px;font-weight:600}
+#top nav a{text-decoration:none}
+#top nav a:hover{text-decoration:underline}
+#top .btn{min-height:44px;padding:0 16px;font-size:15px}
+@media(max-width:640px){#top nav{display:none}#top .btn{margin-left:auto}}
+</style>
+<div id="bar"></div>
+<header id="top" class="band">
+  <a class="logo" href="../index.html" aria-label="BRANTSY home"><b class="mk">BRANTSY</b><span class="tape">STUDIO</span></a>
+  <nav><a href="#work">Work</a><a href="#packages">Packages</a><a href="#contact">Contact</a></nav>
+  <a class="btn fb" href="#">Message us</a>
+</header>
+
+<style>
+#hero{height:230vh;position:relative}
+#hero .st{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:4vw;padding-top:72px;overflow:hidden}
+#hero h1{margin:0;font-size:clamp(52px,9vw,140px)}
+#hero h1 span{display:block}
+#hero h1 .l1{transform:translateX(calc(var(--p,0)*-14vw)) rotate(-3deg)}
+#hero h1 .l2{transform:translateX(calc(var(--p,0)*10vw)) rotate(calc(-1deg + var(--p,0)*4deg));color:var(--blue)}
+#hero p{font-size:clamp(17px,1.6vw,20px);max-width:34ch;margin:22px 0 26px}
+.phone{justify-self:center;position:relative;width:min(300px,70vw);aspect-ratio:9/18.5;border:10px solid var(--ink);border-radius:42px;background:var(--ink);box-shadow:16px 16px 0 rgba(0,0,0,.28);transform:rotate(calc(6deg - var(--p,0)*10deg)) scale(calc(.94 + var(--p,0)*.1))}
+.phone .scr{position:absolute;inset:0;border-radius:32px;overflow:hidden;background:#1b120d}
+.feed{transform:translateY(calc(var(--p,0)*-62%))}
+.feed div{height:310px;display:grid;place-items:center;text-align:center;padding:24px}
+.feed .f1{background:linear-gradient(#2b1a12,#5b3420);color:#f3d9b4}
+.feed .f1 i{font:400 44px/1 var(--mark);font-style:normal}
+.feed .f2{background:#f3d9b4;color:#2b1a12;font-weight:800;font-size:22px}
+.feed .cup{width:120px;height:90px;background:#fff;border-radius:0 0 50px 50px;border:6px solid #2b1a12;position:relative;transform:rotate(calc(var(--p,0)*-30deg))}
+.feed .cup::after{content:"";position:absolute;right:-34px;top:14px;width:30px;height:38px;border:6px solid #2b1a12;border-left:0;border-radius:0 24px 24px 0}
+.feed .f3{background:#c8562d;color:#fff;font:400 34px/1.1 var(--mark)}
+.feed .f4{background:#2b1a12;color:#f3d9b4;font-weight:800}
+.phone small{position:absolute;bottom:-38px;left:0;right:0;text-align:center;font-size:13px;opacity:.9}
+#hero .bolt.a{--w:clamp(60px,8vw,120px);left:44%;top:12%;transform:translateY(calc(var(--p,0)*-30vh)) rotate(calc(-14deg - var(--p,0)*40deg))}
+#hero .bolt.b{--w:clamp(40px,5vw,80px);right:3%;bottom:8%;transform:rotate(calc(20deg + var(--p,0)*60deg))}
+@media(max-width:760px){#hero{height:200vh}#hero .st{grid-template-columns:1fr;align-content:center;gap:28px;padding-top:76px}#hero p{margin:14px 0 18px}.phone{width:min(160px,40vw,17svh);border-width:7px;border-radius:30px}.phone .scr{border-radius:23px}.feed div{height:200px}.feed .f1 i{font-size:30px}.feed .cup{width:80px;height:60px}.phone small{bottom:-30px;white-space:nowrap}#hero .bolt.a{left:auto;right:8%;top:14%}}
+</style>
+<section id="hero" data-s="pin">
+  <div class="st band">
+    <svg class="bolt a" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#8fd0ff" transform="translate(4 4)"/><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#f6ecd6" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg>
+    <svg class="bolt b" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#111"/></svg>
+    <div class="copy">
+      <h1 class="mk"><span class="l1">Websites</span><span class="l2">that move.</span></h1>
+      <p>Scroll-animated websites for Tbilisi businesses. Live in days, not months.</p>
+      <a class="btn fb" href="#">Get your site →</a>
+    </div>
+    <div class="phone" aria-label="Phone showing a concept coffee website that scrolls as you scroll">
+      <div class="scr"><div class="feed">
+        <div class="f1"><i>Ember<br>Roasters</i></div>
+        <div class="f2"><div><div class="cup"></div><p style="margin:18px 0 0">Fresh roast, daily</p></div></div>
+        <div class="f3">Single origin.<br>Slow pour.</div>
+        <div class="f4">Order ahead →</div>
+      </div></div>
+      <small>Ember Roasters: concept demo</small>
+    </div>
+  </div>
+</section>
+
+<style>
+#tick{background:var(--ink);overflow:hidden;padding-block:18px;border-block:4px solid var(--ink)}
+#tick div{white-space:nowrap;font:400 clamp(34px,6vw,80px)/1.1 var(--tape);letter-spacing:.02em}
+#tick .r1{transform:translateX(calc(-30% + var(--p,0)*25%));color:var(--cream)}
+#tick .r2{transform:translateX(calc(-5% - var(--p,0)*25%));color:var(--red)}
+#tick em{font-style:normal;color:var(--blue)}
+</style>
+<section id="tick" data-s="in" aria-hidden="true">
+  <div class="r1">SCROLL <em>⚡</em> MOVE <em>⚡</em> SELL <em>⚡</em> SCROLL <em>⚡</em> MOVE <em>⚡</em> SELL <em>⚡</em> SCROLL <em>⚡</em> MOVE <em>⚡</em> SELL <em>⚡</em> SCROLL <em>⚡</em> MOVE</div>
+  <div class="r2">NO TEMPLATES ⚡ NO BORING ⚡ NO TEMPLATES ⚡ NO BORING ⚡ NO TEMPLATES ⚡ NO BORING ⚡ NO TEMPLATES</div>
+</section>
+
+<style>
+#work{position:relative}
+#work .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,32px);padding-top:64px}
+#work h2{margin:0;font-size:clamp(40px,6vw,84px)}
+#track{display:flex;gap:clamp(16px,2.4vw,28px);width:max-content;will-change:transform}
+.card{position:relative;flex:none;width:clamp(260px,30vw,400px);text-decoration:none;color:var(--ink);background:var(--cream);border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:8px 8px 0 var(--ink)}
+.card .art{height:clamp(170px,24vh,240px);display:grid;place-items:center;font:400 clamp(30px,3.4vw,46px)/1 var(--mark);text-align:center;padding:16px;border-bottom:4px solid var(--ink)}
+.card .tg{position:absolute;top:12px;left:12px;font-size:15px}
+.card .tg.cl{background:var(--blue);color:var(--ink)}
+.card .tx{padding:14px 18px 18px}
+.card b{display:block;font-size:19px}
+.card span.k{font-size:15px;opacity:.75}
+.card:hover,.card:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#work .note{font-size:14px;opacity:.9;margin:0}
+@media (prefers-reduced-motion:reduce){#work .st{position:static;height:auto;padding-block:72px}#work .rail{overflow-x:auto;padding-bottom:16px}}
+</style>
+<section id="work" data-s="pin">
+  <div class="st">
+    <div class="band"><h2 class="mk">Sites we made</h2></div>
+    <div class="rail band"><div id="track"></div></div>
+    <p class="note band">Concept = a demo brand we invented to show what your site could do.</p>
+  </div>
+</section>
+
+<style>
+#packages{background:var(--cream);color:var(--ink);padding-block:clamp(56px,9vw,120px);border-top:4px solid var(--ink)}
+#packages h2{margin:0 0 clamp(24px,4vw,48px);font-size:clamp(40px,6vw,84px);color:var(--ink);-webkit-text-stroke:0;text-shadow:.05em .06em 0 var(--blue)}
+#pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(16px,2vw,24px);max-width:1240px}
+.pk{position:relative;border:4px solid var(--ink);border-radius:18px;padding:24px 22px;background:#fff;box-shadow:8px 8px 0 var(--ink);transform:translateY(calc((1 - var(--p,1))*40px*var(--i))) rotate(calc((1 - var(--p,1))*var(--r)))}
+.pk.hot{background:var(--red);color:var(--cream)}
+.pk h3{margin:6px 0 2px;font-size:22px}
+.pk .pr{font:400 clamp(34px,3.6vw,46px)/1.1 var(--tape);margin:10px 0 4px}
+.pk .pr small{font:600 15px Archivo,sans-serif;opacity:.8}
+.pk p{margin:0;font-size:15px}
+.pk .t{margin-top:18px;font-size:14px;font-weight:600}
+.pk .t i{display:block;height:10px;border-radius:6px;background:rgba(0,0,0,.12);margin-top:6px;overflow:hidden}
+.pk .t i::after{content:"";display:block;height:100%;width:var(--w);background:var(--ink)}
+.pk.hot .t i{background:rgba(0,0,0,.25)}
+.pk.hot .t i::after{background:var(--blue)}
+.pk .tape{position:absolute;top:-14px;right:14px;font-size:15px}
+.pk.hot .tape{background:var(--blue);color:var(--ink)}
+</style>
+<section id="packages" class="band" data-s="in">
+  <h2 class="mk">Packages</h2>
+  <div id="pk"></div>
+</section>
+
+<style>
+#contact{position:relative;overflow:hidden;padding-block:clamp(72px,12vw,160px);text-align:center}
+#contact h2{margin:0;font-size:clamp(56px,13vw,190px);transform:scale(calc(.85 + var(--p,0)*.2)) rotate(-3deg)}
+#contact p{font-size:18px;margin:18px auto 26px;max-width:36ch}
+#contact .bolt.a{--w:clamp(60px,9vw,130px);left:6%;top:12%;transform:rotate(calc(-20deg + var(--p,0)*40deg))}
+#contact .bolt.b{--w:clamp(50px,7vw,100px);right:7%;bottom:14%;transform:rotate(calc(25deg - var(--p,0)*40deg))}
+footer{border-top:4px solid var(--ink);padding-block:26px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px}
+</style>
+<section id="contact" class="band" data-s="in">
+  <svg class="bolt a" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#8fd0ff" transform="translate(4 4)"/><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#f6ecd6" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg>
+  <svg class="bolt b" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#111"/></svg>
+  <h2 class="mk">Let's move.</h2>
+  <p>Tell us your business on Facebook. We reply with a plan and a price.</p>
+  <a class="btn fb" href="#">Message BRANTSY Studio on Facebook</a>
+</section>
+<footer class="band"><span>© 2026 BRANTSY Studio · Tbilisi</span><a href="../index.html">← BRANTSY</a></footer>
+
+<script>
+{
+const FB='https://www.facebook.com/search/top?q=Brantsy%20Studio'; // swap for your Page link
+const GH='https://github.com/hitmaan444';
+document.querySelectorAll('.fb').forEach(a=>a.href=FB);
+
+const work=[
+ {n:'iraklijaparize.com',k:'Actor portfolio',tag:'Client',u:'https://iraklijaparize.com',bg:'#111',fg:'#f6ecd6',a:'Actor<br>portfolio'},
+ {n:'Metropol: Kavtaradze',k:'Real-estate landing page',tag:'Client',u:'https://www.facebook.com/metropol.ge',bg:'#1d2a3a',fg:'#e8d9b8',a:'Metropol'},
+ {n:'Forge Gym',k:'Gym',tag:'Concept',u:GH,bg:'#ff5a1f',fg:'#111',a:'FORGE'},
+ {n:'Harlow & Sons',k:'Barbershop',tag:'Concept',u:GH,bg:'#2f4a3a',fg:'#f3e7cf',a:'Harlow<br>&amp; Sons'},
+ {n:'Ember Roasters',k:'Coffee',tag:'Concept',u:GH,bg:'#5b3420',fg:'#f3d9b4',a:'Ember<br>Roasters'},
+ {n:'Smile Studio',k:'Dental',tag:'Concept',u:GH,bg:'#bfe6ff',fg:'#0d3550',a:'Smile<br>Studio'}
+];
+document.getElementById('track').innerHTML=work.map(w=>`<a class="card" href="${w.u}"><div class="art" style="background:${w.bg};color:${w.fg}">${w.a}</div><span class="tape tg${w.tag==='Client'?' cl':''}">${w.tag.toUpperCase()}</span><div class="tx"><b>${w.n}</b><span class="k">${w.k}</span></div></a>`).join('');
+
+const pk=[
+ {h:'Start site',p:'400 ₾',pre:'from ',d:'1–2 days',w:'12%',x:'One page that moves. Perfect to get online fast.'},
+ {h:'Business site',p:'1,000–2,000 ₾',pre:'',d:'3–5 days',w:'35%',x:'Several pages, your menu or services, contact and map.',hot:1,tag:'MOST PICKED'},
+ {h:'Premium motion',p:'2,500 ₾',pre:'from ',d:'1–2 weeks',w:'100%',x:'Full scroll story, custom animation from top to bottom.'},
+ {h:'Care plan',p:'50–150 ₾',pre:'',post:'/month',d:'Ongoing',w:'100%',x:'Updates, fixes and hosting help after launch.'}
+];
+document.getElementById('pk').innerHTML=pk.map((k,i)=>`<div class="pk${k.hot?' hot':''}" style="--i:${i+1};--r:${i%2?2:-2}deg">${k.tag?`<span class="tape">${k.tag}</span>`:''}<h3>${k.h}</h3><div class="pr">${k.pre?`<small>${k.pre}</small>`:''}${k.p}${k.post?`<small>${k.post}</small>`:''}</div><p>${k.x}</p><div class="t">${k.d}<i style="--w:${k.w}"></i></div></div>`).join('');
+
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const els=[...document.querySelectorAll('[data-s]')],root=document.documentElement;
+const ws=document.getElementById('work'),tr=document.getElementById('track');
+const size=()=>{if(rm){ws.style.height='';return}
+  const extra=Math.max(0,tr.scrollWidth-innerWidth+Math.max(innerWidth*.1,32));
+  ws.dataset.x=extra;ws.style.height=(innerHeight+extra)+'px'};
+const tick=()=>{const vh=innerHeight;
+  for(const e of els){const r=e.getBoundingClientRect();
+    let p=e.dataset.s==='pin'?-r.top/Math.max(1,r.height-vh):(vh-r.top)/(vh*.8);
+    e.style.setProperty('--p',Math.min(1,Math.max(0,p)).toFixed(4))}
+  const wp=+ws.style.getPropertyValue('--p')||0;
+  tr.style.transform=`translateX(${-wp*(+ws.dataset.x||0)}px)`;
+  const m=root.scrollHeight-vh;root.style.setProperty('--g',m>0?(scrollY/m).toFixed(4):0)};
+let q=0;const on=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;tick()})}};
+if(!rm){size();tick();addEventListener('scroll',on,{passive:true});
+  addEventListener('resize',()=>{size();on()});
+  document.fonts&&document.fonts.ready.then(()=>{size();tick()})}
+}
+</script>
+</body>
+</html>
