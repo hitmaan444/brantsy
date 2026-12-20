@@ -68,7 +68,7 @@ a{color:inherit}
 .door.pr h2{color:var(--ink);-webkit-text-stroke:0;text-shadow:.05em .06em 0 var(--blue)}
 </style>
 <section id="doors" class="band" data-s="in">
-  <a class="door s" href="studio/index.html">
+  <a class="door s" href="studio/index.html" data-track="hub:studio">
     <svg class="bolt" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#d42a1c" stroke="#f6ecd6" stroke-width="4" stroke-linejoin="round"/></svg>
     <span class="tape" style="background:var(--cream);color:var(--ink)">STUDIO</span>
     <h2 class="mk">Websites that move</h2>
@@ -89,6 +89,9 @@ footer{border-top:4px solid var(--ink);padding-block:28px;display:flex;flex-wrap
 </style>
 <footer class="band"><span>© 2026 BRANTSY · Tbilisi</span><span>brantsy.com</span></footer>
 
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/site.js"></script>
 <script>
 {
 const els=[...document.querySelectorAll('[data-s]')],root=document.documentElement;
