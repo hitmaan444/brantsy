@@ -3,7 +3,7 @@
 // The anon key is meant to be public; the database rules (supabase/schema.sql) keep private data safe.
 // NEVER put the service_role key here.
 window.BRANTSY_CONFIG = {
-  supabaseUrl: '',      // e.g. 'https://abcdefgh.supabase.co'
-  supabaseAnonKey: '',  // the "anon public" key
+  supabaseUrl: 'https://burlkeilfcabyxidouom.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1cmxrZWlsZmNhYnl4aWRvdW9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4MDQwODksImV4cCI6MjExMzM4MDA4OX0.EFKbxqsPzZgkn7s4eu8NrjQyxm-PToanS7dDccg26cw',
   facebook: 'https://www.facebook.com/search/top?q=Brantsy%20Studio' // swap for your Page link
 };

@@ -186,5 +186,15 @@ create policy events_admin on public.events for select to authenticated using (p
 drop policy if exists events_admin_del on public.events;
 create policy events_admin_del on public.events for delete to authenticated using (public.is_admin());
 
+-- ───────────── API access (table-level; row rules above still apply) ─────────────
+grant usage on schema public to anon, authenticated;
+grant select on public.packages, public.portfolio to anon;
+grant insert on public.leads, public.events to anon;
+grant select on public.admins to authenticated;
+grant select, insert, update, delete on public.packages, public.portfolio, public.leads,
+  public.clients, public.orders, public.payments to authenticated;
+grant select, insert, delete on public.events to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- Note: the site inserts leads/events without reading them back ("returning=minimal"),
 -- so anonymous visitors never get read access to anything private.
