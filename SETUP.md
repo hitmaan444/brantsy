@@ -22,7 +22,16 @@ These steps switch on the database, lead form, admin panel and stats. About 15 m
 2. **Authentication → Sign In / Providers**: turn **off** "Allow new users to sign up" (so nobody else can make an account).
 3. Open `https://brantsy.com/admin/` (or the GitHub Pages address), sign in. It shows one SQL line with your user id. Run it in SQL Editor, then click *I ran it*.
 
-## 5. Email me new leads (optional)
+## 5. Telegram alert for new leads
+1. In Telegram, open @BotFather, send `/newbot`, pick a name (e.g. BRANTSY Leads) and a username ending in `bot`. Copy the token.
+2. Open your new bot and press **Start**.
+3. Run `supabase/telegram.sql` in SQL Editor (once).
+4. In SQL Editor run: `select vault.create_secret('YOUR_TOKEN', 'telegram_bot_token');`
+5. Find your chat id (message @userinfobot, or ask Claude to read it from the bot) and run:
+   `select vault.create_secret('YOUR_CHAT_ID', 'telegram_chat_id');`
+Every new lead now arrives as a Telegram message. Secrets stay in Supabase Vault, never in the site code.
+
+## 6. Email me new leads (optional, instead of or as well as Telegram)
 1. Make a free account at https://resend.com, create an API key.
 2. Install the Supabase CLI, then from this repo:
    ```
