@@ -55,11 +55,13 @@ a{color:inherit}
 </section>
 
 <style>
-#doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,3vw,32px);padding-block:clamp(40px,8vw,120px)}
+#doors{position:relative;height:400vh}
+#doors .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+#doors .track{flex:none;display:flex;gap:clamp(18px,3vw,36px);padding-inline:max(5vw,16px);padding-top:40px;transform:translate3d(calc(var(--p,0) * var(--dist,0px) * -1),0,0);will-change:transform}
+#doors .door{flex:0 0 min(82vw,560px);height:min(70svh,560px);min-height:340px}
+@media (prefers-reduced-motion:reduce){#doors{height:auto}#doors .st{position:static;height:auto;overflow-x:auto;padding-block:60px}#doors .track{transform:none}}
 .door{position:relative;display:block;text-decoration:none;border:4px solid var(--ink);border-radius:18px;padding:clamp(22px,4vw,44px);min-height:clamp(320px,46vw,520px);overflow:hidden;box-shadow:10px 10px 0 var(--ink);transition:transform .2s,box-shadow .2s}
 .door:hover,.door:focus-visible{transform:translate(-4px,-4px);box-shadow:14px 14px 0 var(--ink);outline:none}
-.door.l{transform:translateX(calc((1 - var(--p,1))*-8vw)) rotate(calc((1 - var(--p,1))*-3deg))}
-.door.r{transform:translateX(calc((1 - var(--p,1))*8vw)) rotate(calc((1 - var(--p,1))*3deg))}
 .door.s{background:var(--ink)}
 .door.pr{background:var(--cream);color:var(--ink)}
 /* Apps: coming soon, loud */
@@ -78,25 +80,27 @@ a{color:inherit}
 /* Clothing: later, quieter */
 .door.cl{background:transparent;border-style:dashed;border-color:var(--cream);box-shadow:10px 10px 0 rgba(0,0,0,.35)}
 .door.cl .tape{background:var(--cream);color:var(--ink)}
+.door.pr h2{color:#e8dcc0}
 .door.cl .live i{background:var(--cream)}
 .door.cl p{opacity:.9}
 .door.cl .pic{width:clamp(76px,10vw,130px);transform:rotate(calc(-8deg + (1 - var(--p,1))*-18deg))}
 .door .tape{font-size:clamp(22px,3vw,34px)}
 .door.pr .tape{background:var(--red)}
-.door h2{margin:.5em 0 .3em;font-size:clamp(34px,5.2vw,72px);font-weight:400;text-transform:uppercase;line-height:1;color:var(--cream);-webkit-text-stroke:.09em var(--ink);text-shadow:.06em .07em 0 var(--blue),.06em .07em 0 var(--ink)}
+.door h2{margin:.55em 0 .35em;font-family:var(--mark);font-size:clamp(36px,5.4vw,72px);font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:.01em;transform:rotate(-3deg);transform-origin:left center;color:var(--cream);-webkit-text-stroke:.09em var(--ink);text-shadow:.06em .07em 0 var(--blue),.06em .07em 0 var(--ink)}
 .door p{margin:0;font-size:17px;max-width:30ch}
 .door .go{position:absolute;right:clamp(22px,4vw,44px);bottom:clamp(18px,3vw,36px);font-weight:800;font-size:18px}
 .door .bolt{--w:clamp(70px,10vw,130px);right:-10px;top:-6px;transform:rotate(calc(20deg + var(--p,0)*25deg))}
 </style>
-<section id="doors" class="band" data-s="in">
-  <a class="door s l" data-s="in" href="https://hitmaan444.github.io/brantsy-studio/" data-track="hub:studio">
+<section id="doors" data-s="pin">
+ <div class="st"><div class="track">
+  <a class="door s" href="https://hitmaan444.github.io/brantsy-studio/" data-track="hub:studio">
     <svg class="bolt" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#d42a1c" stroke="#f6ecd6" stroke-width="4" stroke-linejoin="round"/></svg>
     <span class="tape" style="background:var(--cream);color:var(--ink)">STUDIO</span>
     <h2 class="mk">Websites that move</h2>
     <p>Scroll-animated websites for Tbilisi businesses.</p>
     <span class="go">Enter →</span>
   </a>
-  <div class="door ap r" data-s="in" aria-label="BRANTSY apps on the App Store, coming soon">
+  <div class="door ap" aria-label="BRANTSY apps on the App Store, coming soon">
     <span class="tape">APPS</span>
     <h2 class="mk">iPhone apps</h2>
     <p>On the App Store soon.</p>
@@ -104,20 +108,21 @@ a{color:inherit}
     <div class="soon" aria-hidden="true"><span>COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★&nbsp;</span></div>
     <span class="go live"><i></i>Coming soon</span>
   </div>
-  <div class="door cl l" data-s="in" aria-label="BRANTSY clothing, coming soon">
+  <div class="door cl" aria-label="BRANTSY clothing, coming soon">
     <span class="tape">CLOTHING</span>
     <h2 class="mk">Wear the brand</h2>
     <p>A BRANTSY clothing line. In the works.</p>
     <svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path d="M36 14 18 22 6 46l14 7 6-10v49h52V43l6 10 14-7-12-24-18-8c-2 8-8 12-14 12s-12-4-14-12z" fill="#111" transform="translate(4 4)"/><path d="M36 14 18 22 6 46l14 7 6-10v49h52V43l6 10 14-7-12-24-18-8c-2 8-8 12-14 12s-12-4-14-12z" fill="#f6ecd6" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M58 50 46 68h7l-4 14 14-20h-8z" fill="#d42a1c" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>
     <span class="go live"><i></i>Coming soon</span>
   </div>
-  <div class="door pr r" data-s="in" aria-label="BRANTSY Production, page coming soon">
+  <div class="door pr" aria-label="BRANTSY Production, page coming soon">
     <svg class="bolt" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#111"/></svg>
     <span class="tape">PRODUCTION</span>
     <h2 class="mk">Films &amp; reels</h2>
     <p>Short films, reels and apps under the BRANTSY name.</p>
     <span class="go">Page coming soon</span>
   </div>
+ </div></div>
 </section>
 
 <style>
@@ -131,6 +136,8 @@ footer{border-top:4px solid var(--ink);padding-block:28px;display:flex;flex-wrap
 <script>
 {
 const els=[...document.querySelectorAll('[data-s]')],root=document.documentElement;
+const D=document.getElementById('doors'),T=D.querySelector('.track'),S=D.querySelector('.st');
+const fit=()=>{const dist=Math.max(0,T.scrollWidth-S.clientWidth);D.style.setProperty('--dist',dist+'px');D.style.height=(dist+S.clientHeight)+'px'};
 const tick=()=>{const vh=innerHeight;
   for(const e of els){const r=e.getBoundingClientRect();
     let p=e.dataset.s==='pin'?-r.top/Math.max(1,r.height-vh):(vh-r.top)/(vh*.8);
@@ -138,7 +145,7 @@ const tick=()=>{const vh=innerHeight;
   const m=root.scrollHeight-vh;root.style.setProperty('--g',m>0?(scrollY/m).toFixed(4):0);
 };
 let q=0;const on=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;tick()})}};
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',on,{passive:true});let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;on()}});tick()}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){fit();addEventListener('scroll',on,{passive:true});let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;fit();on()}});addEventListener('load',()=>{fit();tick()});document.fonts&&document.fonts.ready.then(()=>{fit();tick()});tick()}
 }
 </script>
 </body>
