@@ -26,7 +26,7 @@ a{color:inherit}
 <style>
 #top{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding-block:14px}
 #top b{font-family:var(--mark);font-size:22px;font-weight:400}
-#top span{font-size:14px;opacity:.85}
+#top span{font-family:var(--mark);font-size:17px;letter-spacing:.04em;text-transform:uppercase}
 #bar{position:fixed;left:0;top:0;height:4px;background:var(--blue);width:calc(var(--g,0)*100%);z-index:10}
 </style>
 <div id="bar"></div>
@@ -41,7 +41,7 @@ a{color:inherit}
 #hero .bolt.a{--w:clamp(60px,11vw,150px);left:6%;top:16%;transform:translateY(calc(var(--p,0)*-8vh)) rotate(calc(-12deg + var(--p,0)*-30deg))}
 #hero .bolt.b{--w:clamp(50px,8vw,110px);right:8%;bottom:12%;transform:translateY(calc(var(--p,0)*8vh)) rotate(calc(18deg + var(--p,0)*40deg))}
 #hero .bolt.c{--w:clamp(36px,5vw,70px);right:22%;top:18%;transform:translateX(calc(var(--p,0)*6vw)) rotate(8deg)}
-#hero p{position:absolute;bottom:5%;margin:0;font-size:14px;opacity:.85}
+#hero p{position:absolute;bottom:5%;margin:0;font-family:var(--mark);font-size:18px;letter-spacing:.04em;text-transform:uppercase}
 </style>
 <section id="hero" data-s="pin">
   <div class="st">
@@ -58,25 +58,60 @@ a{color:inherit}
 #doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,3vw,32px);padding-block:clamp(40px,8vw,120px)}
 .door{position:relative;display:block;text-decoration:none;border:4px solid var(--ink);border-radius:18px;padding:clamp(22px,4vw,44px);min-height:clamp(320px,46vw,520px);overflow:hidden;box-shadow:10px 10px 0 var(--ink);transition:transform .2s,box-shadow .2s}
 .door:hover,.door:focus-visible{transform:translate(-4px,-4px);box-shadow:14px 14px 0 var(--ink);outline:none}
-.door.s{background:var(--ink);transform:translateX(calc((1 - var(--p,1))*-8vw)) rotate(calc((1 - var(--p,1))*-3deg))}
-.door.pr{background:var(--cream);color:var(--ink);transform:translateX(calc((1 - var(--p,1))*8vw)) rotate(calc((1 - var(--p,1))*3deg))}
+.door.l{transform:translateX(calc((1 - var(--p,1))*-8vw)) rotate(calc((1 - var(--p,1))*-3deg))}
+.door.r{transform:translateX(calc((1 - var(--p,1))*8vw)) rotate(calc((1 - var(--p,1))*3deg))}
+.door.s{background:var(--ink)}
+.door.pr{background:var(--cream);color:var(--ink)}
+/* Apps: coming soon, loud */
+.door.ap{background:var(--blue);color:var(--ink)}
+.door.ap .tape{background:var(--ink);color:var(--cream)}
+.door.ap{padding-bottom:clamp(150px,16vw,190px)}
+.door .pic{position:absolute;right:clamp(16px,3vw,40px);top:clamp(16px,3vw,36px);width:clamp(64px,9vw,120px)}
+.door.ap .pic{transform:rotate(calc(10deg - (1 - var(--p,1))*20deg))}
+.door.ap h2,.door.ap p,.door.cl h2,.door.cl p{max-width:calc(100% - clamp(70px,10vw,130px))}
+.soon{position:absolute;left:-8%;right:-8%;bottom:clamp(64px,7vw,90px);z-index:2;background:var(--ink);color:var(--cream);font-family:var(--tape);font-size:clamp(28px,4.4vw,60px);letter-spacing:.06em;text-align:center;padding:.1em 0 .05em;transform:rotate(-7deg);box-shadow:0 6px 0 var(--red);white-space:nowrap;overflow:hidden}
+.soon span{display:inline-block;animation:soon 9s linear infinite}
+@keyframes soon{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.door .live{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.door .live i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--ink);animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+/* Clothing: later, quieter */
+.door.cl{background:transparent;border-style:dashed;border-color:var(--cream);box-shadow:10px 10px 0 rgba(0,0,0,.35)}
+.door.cl .tape{background:var(--cream);color:var(--ink)}
+.door.cl .live i{background:var(--cream)}
+.door.cl p{opacity:.9}
+.door.cl .pic{width:clamp(76px,10vw,130px);transform:rotate(calc(-8deg + (1 - var(--p,1))*-18deg))}
 .door .tape{font-size:clamp(22px,3vw,34px)}
 .door.pr .tape{background:var(--red)}
-.door h2{margin:.5em 0 .2em;font-size:clamp(40px,6.4vw,84px);font-weight:400}
+.door h2{margin:.5em 0 .3em;font-size:clamp(34px,5.2vw,72px);font-weight:400;text-transform:uppercase;line-height:1;color:var(--cream);-webkit-text-stroke:.09em var(--ink);text-shadow:.06em .07em 0 var(--blue),.06em .07em 0 var(--ink)}
 .door p{margin:0;font-size:17px;max-width:30ch}
 .door .go{position:absolute;right:clamp(22px,4vw,44px);bottom:clamp(18px,3vw,36px);font-weight:800;font-size:18px}
 .door .bolt{--w:clamp(70px,10vw,130px);right:-10px;top:-6px;transform:rotate(calc(20deg + var(--p,0)*25deg))}
-.door.pr h2{color:var(--ink);-webkit-text-stroke:0;text-shadow:.05em .06em 0 var(--blue)}
 </style>
 <section id="doors" class="band" data-s="in">
-  <a class="door s" href="https://hitmaan444.github.io/brantsy-studio/" data-track="hub:studio">
+  <a class="door s l" data-s="in" href="https://hitmaan444.github.io/brantsy-studio/" data-track="hub:studio">
     <svg class="bolt" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#d42a1c" stroke="#f6ecd6" stroke-width="4" stroke-linejoin="round"/></svg>
     <span class="tape" style="background:var(--cream);color:var(--ink)">STUDIO</span>
     <h2 class="mk">Websites that move</h2>
     <p>Scroll-animated websites for Tbilisi businesses.</p>
     <span class="go">Enter →</span>
   </a>
-  <div class="door pr" aria-label="BRANTSY Production, page coming soon">
+  <div class="door ap r" data-s="in" aria-label="BRANTSY apps on the App Store, coming soon">
+    <span class="tape">APPS</span>
+    <h2 class="mk">iPhone apps</h2>
+    <p>On the App Store soon.</p>
+    <svg class="pic" viewBox="0 0 60 100" aria-hidden="true"><rect x="7" y="7" width="48" height="90" rx="10" fill="#111"/><rect x="3" y="3" width="48" height="90" rx="10" fill="#f6ecd6" stroke="#111" stroke-width="4"/><rect x="10" y="14" width="34" height="62" rx="3" fill="#d42a1c"/><path d="M30 24 19 46h7l-4 18 14-24h-8z" fill="#f6ecd6" stroke="#111" stroke-width="2" stroke-linejoin="round"/><rect x="21" y="82" width="12" height="4" rx="2" fill="#111"/></svg>
+    <div class="soon" aria-hidden="true"><span>COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★&nbsp;</span></div>
+    <span class="go live"><i></i>Coming soon</span>
+  </div>
+  <div class="door cl l" data-s="in" aria-label="BRANTSY clothing, coming soon">
+    <span class="tape">CLOTHING</span>
+    <h2 class="mk">Wear the brand</h2>
+    <p>A BRANTSY clothing line. In the works.</p>
+    <svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path d="M36 14 18 22 6 46l14 7 6-10v49h52V43l6 10 14-7-12-24-18-8c-2 8-8 12-14 12s-12-4-14-12z" fill="#111" transform="translate(4 4)"/><path d="M36 14 18 22 6 46l14 7 6-10v49h52V43l6 10 14-7-12-24-18-8c-2 8-8 12-14 12s-12-4-14-12z" fill="#f6ecd6" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M58 50 46 68h7l-4 14 14-20h-8z" fill="#d42a1c" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <span class="go live"><i></i>Coming soon</span>
+  </div>
+  <div class="door pr r" data-s="in" aria-label="BRANTSY Production, page coming soon">
     <svg class="bolt" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#111"/></svg>
     <span class="tape">PRODUCTION</span>
     <h2 class="mk">Films &amp; reels</h2>
@@ -86,7 +121,7 @@ a{color:inherit}
 </section>
 
 <style>
-footer{border-top:4px solid var(--ink);padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px}
+footer{border-top:4px solid var(--ink);padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-family:var(--mark);font-size:16px;letter-spacing:.04em;text-transform:uppercase}
 </style>
 <footer class="band"><span>© 2026 BRANTSY · Tbilisi</span><span>brantsy.com</span></footer>
 
