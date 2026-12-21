@@ -56,9 +56,9 @@ a{color:inherit}
 
 <style>
 #doors{position:relative;height:400vh}
-#doors .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
-#doors .track{flex:none;display:flex;gap:clamp(18px,3vw,36px);padding-inline:max(5vw,16px);padding-top:40px;transform:translate3d(calc(var(--p,0) * var(--dist,0px) * -1),0,0);will-change:transform}
-#doors .door{flex:0 0 min(82vw,560px);height:min(70svh,560px);min-height:340px}
+#doors .st{position:sticky;top:0;height:calc(100vh - var(--fh,90px));height:calc(100svh - var(--fh,90px));overflow:hidden;display:flex;align-items:center}
+#doors .track{flex:none;display:flex;gap:clamp(18px,3vw,36px);padding-inline:max(5vw,16px);padding-top:48px;transform:translate3d(calc(var(--p,0) * var(--dist,0px) * -1),0,0);will-change:transform}
+#doors .door{flex:0 0 min(82vw,560px);height:min(calc(100vh - var(--fh,90px) - 96px),560px);height:min(calc(100svh - var(--fh,90px) - 96px),560px);min-height:300px}
 @media (prefers-reduced-motion:reduce){#doors{height:auto}#doors .st{position:static;height:auto;overflow-x:auto;padding-block:60px}#doors .track{transform:none}}
 .door{position:relative;display:block;text-decoration:none;border:4px solid var(--ink);border-radius:18px;padding:clamp(22px,4vw,44px);min-height:clamp(320px,46vw,520px);overflow:hidden;box-shadow:10px 10px 0 var(--ink);transition:transform .2s,box-shadow .2s}
 .door:hover,.door:focus-visible{transform:translate(-4px,-4px);box-shadow:14px 14px 0 var(--ink);outline:none}
@@ -137,10 +137,11 @@ footer{border-top:4px solid var(--ink);padding-block:28px;display:flex;flex-wrap
 {
 const els=[...document.querySelectorAll('[data-s]')],root=document.documentElement;
 const D=document.getElementById('doors'),T=D.querySelector('.track'),S=D.querySelector('.st');
-const fit=()=>{const dist=Math.max(0,T.scrollWidth-S.clientWidth);D.style.setProperty('--dist',dist+'px');D.style.height=(dist+S.clientHeight)+'px'};
+const F=document.querySelector('footer');
+const fit=()=>{root.style.setProperty('--fh',F.offsetHeight+'px');const dist=Math.max(0,T.scrollWidth-S.clientWidth);D.style.setProperty('--dist',dist+'px');D.style.height=(dist+S.clientHeight)+'px'};
 const tick=()=>{const vh=innerHeight;
   for(const e of els){const r=e.getBoundingClientRect();
-    let p=e.dataset.s==='pin'?-r.top/Math.max(1,r.height-vh):(vh-r.top)/(vh*.8);
+    const h=e===D?S.clientHeight:vh;let p=e.dataset.s==='pin'?-r.top/Math.max(1,r.height-h):(vh-r.top)/(vh*.8);
     e.style.setProperty('--p',Math.min(1,Math.max(0,p)).toFixed(4));}
   const m=root.scrollHeight-vh;root.style.setProperty('--g',m>0?(scrollY/m).toFixed(4):0);
 };
