@@ -34,12 +34,13 @@ a{color:inherit}
 
 <style>
 #hero{height:190vh;position:relative}
+@media (hover:none),(max-width:899px){#hero{height:150vh}}
 #hero .st{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
-#hero h1{margin:0;font-size:clamp(64px,19vw,300px);font-weight:400;transform:scale(calc(1 + var(--p,0)*.6)) rotate(calc(-4deg + var(--p,0)*6deg));will-change:transform}
+#hero h1{margin:0;font-size:clamp(64px,19vw,300px);font-weight:400;transform:scale(calc(1 + var(--p,0)*.45)) rotate(calc(-4deg + var(--p,0)*5deg));will-change:transform}
 #hero .tape{position:absolute;font-size:clamp(20px,3.4vw,44px);left:50%;top:62%;transform:translateX(-10%) rotate(calc(-6deg + var(--p,0)*14deg))}
-#hero .bolt.a{--w:clamp(60px,11vw,150px);left:6%;top:14%;transform:translateY(calc(var(--p,0)*-40vh)) rotate(calc(-12deg + var(--p,0)*-30deg))}
-#hero .bolt.b{--w:clamp(50px,8vw,110px);right:8%;bottom:12%;transform:translateY(calc(var(--p,0)*30vh)) rotate(calc(18deg + var(--p,0)*40deg))}
-#hero .bolt.c{--w:clamp(36px,5vw,70px);right:22%;top:16%;transform:translateX(calc(var(--p,0)*20vw)) rotate(8deg)}
+#hero .bolt.a{--w:clamp(60px,11vw,150px);left:6%;top:16%;transform:translateY(calc(var(--p,0)*-8vh)) rotate(calc(-12deg + var(--p,0)*-30deg))}
+#hero .bolt.b{--w:clamp(50px,8vw,110px);right:8%;bottom:12%;transform:translateY(calc(var(--p,0)*8vh)) rotate(calc(18deg + var(--p,0)*40deg))}
+#hero .bolt.c{--w:clamp(36px,5vw,70px);right:22%;top:18%;transform:translateX(calc(var(--p,0)*6vw)) rotate(8deg)}
 #hero p{position:absolute;bottom:5%;margin:0;font-size:14px;opacity:.85}
 </style>
 <section id="hero" data-s="pin">
@@ -89,9 +90,9 @@ footer{border-top:4px solid var(--ink);padding-block:28px;display:flex;flex-wrap
 </style>
 <footer class="band"><span>© 2026 BRANTSY · Tbilisi</span><span>brantsy.com</span></footer>
 
-<script src="js/config.js?v=2"></script>
+<script src="js/config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=3"></script>
 <script>
 {
 const els=[...document.querySelectorAll('[data-s]')],root=document.documentElement;
@@ -102,7 +103,7 @@ const tick=()=>{const vh=innerHeight;
   const m=root.scrollHeight-vh;root.style.setProperty('--g',m>0?(scrollY/m).toFixed(4):0);
 };
 let q=0;const on=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;tick()})}};
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',on,{passive:true});addEventListener('resize',on);tick()}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',on,{passive:true});let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;on()}});tick()}
 }
 </script>
 </body>
