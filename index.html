@@ -73,7 +73,8 @@ a{color:inherit}
 .door.ap{padding-bottom:clamp(150px,16vw,190px)}
 .door .pic{position:absolute;right:clamp(16px,3vw,40px);top:clamp(16px,3vw,36px);width:clamp(64px,9vw,120px)}
 .door.ap .pic{transform:rotate(calc(10deg - (1 - var(--p,1))*20deg))}
-.door.ap h2,.door.ap p,.door.cl h2,.door.cl p{max-width:calc(100% - clamp(70px,10vw,130px))}
+.door.ap p,.door.cl p{max-width:calc(100% - clamp(70px,10vw,130px))}
+.door.ap h2,.door.cl h2{margin-top:clamp(70px,9vw,110px)}
 .soon{position:absolute;left:-8%;right:-8%;bottom:clamp(64px,7vw,90px);z-index:2;background:var(--ink);color:var(--cream);font-family:var(--tape);font-size:clamp(28px,4.4vw,60px);letter-spacing:.06em;text-align:center;padding:.1em 0 .05em;transform:rotate(-7deg);box-shadow:0 6px 0 var(--red);white-space:nowrap;overflow:hidden}
 .soon span{display:inline-block;animation:soon 9s linear infinite}
 @keyframes soon{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -89,7 +90,8 @@ a{color:inherit}
 .door.cl .pic{width:clamp(76px,10vw,130px);transform:rotate(calc(-8deg + (1 - var(--p,1))*-18deg))}
 .door .tape{font-size:clamp(22px,3vw,34px)}
 .door.pr .tape{background:var(--red)}
-.door h2{margin:.55em 0 .35em;font-family:var(--mark);font-size:clamp(36px,5.4vw,72px);font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:.01em;transform:rotate(-4deg);transform-origin:left center;color:var(--cream);-webkit-text-stroke:.15em var(--ink);paint-order:stroke fill;text-shadow:.09em .1em 0 var(--blue),.09em .1em 0 var(--ink)}
+.door{container-type:inline-size}
+.door h2{margin:.42em 0 .38em;font-family:var(--mark);font-size:clamp(38px,8.5vw,84px);font-size:min(15.5cqw,88px);font-weight:400;text-transform:uppercase;line-height:.96;letter-spacing:.01em;transform:rotate(-4deg);transform-origin:left center;color:var(--cream);-webkit-text-stroke:.13em var(--ink);paint-order:stroke fill;text-shadow:.08em .09em 0 var(--blue),.08em .09em 0 var(--ink),.11em .12em 0 var(--ink)}
 .door p{margin:0;font-size:17px;max-width:30ch}
 .door .go{position:absolute;right:clamp(22px,4vw,44px);bottom:clamp(18px,3vw,36px);font-weight:800;font-size:18px}
 .door .bolt{--w:clamp(70px,10vw,130px);right:-10px;top:-6px;transform:rotate(calc(20deg + var(--p,0)*25deg))}
