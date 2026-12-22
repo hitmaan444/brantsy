@@ -58,14 +58,14 @@ button{font:700 15px system-ui,-apple-system,sans-serif;border-radius:999px;padd
 <p data-i18n="p_where2">Like most websites, these pages also load fonts from Google Fonts and code from jsDelivr. Those services see your connection when your browser fetches the files.</p>
 
 <h2 data-i18n="p_h_choice">Your choice</h2>
-<p data-i18n="p_choice">Nothing is counted until you tap <b>OK</b> on the small Cookies? button in the corner, or <b>Accept counting</b> above. To say no, tap <b>No</b> there, <b>Decline counting</b> above, or <b>Cookie settings</b> at the bottom of either site. After that, nothing about your visits is sent. The contact form still works.</p>
+<p data-i18n="p_choice">Nothing is counted until you tap <b>Accept</b> on the Cookies? card that shows on your first visit, or <b>Accept counting</b> above. To say no, tap <b>Decline</b> there, <b>Decline counting</b> above, or <b>Cookie settings</b> at the bottom of either site. Your choice counts for both sites. After that, nothing about your visits is sent. The contact form still works.</p>
 
 <h2 data-i18n="p_h_q">Questions</h2>
 <p data-i18n="p_q">Write to BRANTSY Studio on Facebook.</p>
 
 <p class="k" data-i18n="p_back"><a href="./">← Back to BRANTSY</a> · Updated 22 December 2026</p>
 </main>
-<script src="js/i18n.js?v=2"></script>
+<script src="js/i18n.js?v=3"></script>
 <script>
 (function(){
  const now=document.getElementById('now');
@@ -73,7 +73,7 @@ button{font:700 15px system-ui,-apple-system,sans-serif;border-radius:999px;padd
  const T=(k,e)=>window.BR_I18N?BR_I18N.t(k,e):e;
  const show=()=>{const c=get();now.textContent=c==='yes'?T('p_now_yes','Accepted. Your visits are counted anonymously.'):c==='no'?T('p_now_no','Declined. Nothing about your visits is sent.'):T('p_now_none','Not chosen yet. Nothing is counted until you accept.')};
  addEventListener('brlang',show);
- document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('br_consent',b.dataset.c);if(b.dataset.c==='no'){sessionStorage.removeItem('br_sid');sessionStorage.removeItem('br_utm')}}catch(e){}show()});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('br_consent',b.dataset.c);if(/(^|\.)brantsy\.com$/.test(location.hostname))document.cookie='br_consent='+b.dataset.c+'; domain=brantsy.com; path=/; max-age=31536000; SameSite=Lax; Secure';if(b.dataset.c==='no'){sessionStorage.removeItem('br_sid');sessionStorage.removeItem('br_utm')}}catch(e){}show()});
  show();
 })();
 </script>
