@@ -29,11 +29,15 @@ a{color:inherit}
 <style>
 #top{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding-block:14px}
 #top b{font-family:var(--mark);font-size:22px;font-weight:400}
+#top>span{display:flex;align-items:center;gap:12px}
+.lang{display:inline-flex;border:1.5px solid var(--cream);border-radius:999px;overflow:hidden;box-shadow:2px 2px 0 var(--ink)}
+.lang button{font:800 11px/1 Archivo,system-ui,sans-serif;letter-spacing:.06em;padding:6px 9px;min-height:28px;background:var(--ink);color:var(--cream);border:0;cursor:pointer;text-transform:none}
+.lang button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
 #top span{font-family:var(--mark);font-size:17px;letter-spacing:.04em;text-transform:uppercase}
 #bar{position:fixed;left:0;top:0;height:4px;background:var(--blue);width:calc(var(--g,0)*100%);z-index:10}
 </style>
 <div id="bar"></div>
-<header id="top" class="band"><b class="mk">BRANTSY</b><span>Tbilisi</span></header>
+<header id="top" class="band"><b class="mk">BRANTSY</b><span><span data-i18n="tbilisi">Tbilisi</span><span class="lang" data-lang-switch></span></span></header>
 
 <style>
 #hero{height:190vh;position:relative}
@@ -53,7 +57,7 @@ a{color:inherit}
     <svg class="bolt c" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#111"/></svg>
     <h1 class="mk">BRANTSY</h1>
     <span class="tape">TBILISI CITY</span>
-    <p>Scroll ↓</p>
+    <p data-i18n="scroll">Scroll ↓</p>
   </div>
 </section>
 
@@ -102,30 +106,30 @@ a{color:inherit}
     <svg class="bolt" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#d42a1c" stroke="#f6ecd6" stroke-width="4" stroke-linejoin="round"/></svg>
     <span class="tape" style="background:var(--cream);color:var(--ink)">STUDIO</span>
     <h2 class="mk">Websites that move</h2>
-    <p>Scroll-animated websites for Tbilisi businesses.</p>
-    <span class="go">Enter →</span>
+    <p data-i18n="studio_p">Scroll-animated websites for Tbilisi businesses.</p>
+    <span class="go" data-i18n="enter">Enter →</span>
   </a>
   <div class="door ap" aria-label="BRANTSY apps on the App Store, coming soon">
     <span class="tape">APPS</span>
     <h2 class="mk">iPhone apps</h2>
-    <p>On the App Store soon.</p>
+    <p data-i18n="apps_p">On the App Store soon.</p>
     <svg class="pic" viewBox="0 0 60 100" aria-hidden="true"><rect x="7" y="7" width="48" height="90" rx="10" fill="#111"/><rect x="3" y="3" width="48" height="90" rx="10" fill="#f6ecd6" stroke="#111" stroke-width="4"/><rect x="10" y="14" width="34" height="62" rx="3" fill="#d42a1c"/><path d="M30 24 19 46h7l-4 18 14-24h-8z" fill="#f6ecd6" stroke="#111" stroke-width="2" stroke-linejoin="round"/><rect x="21" y="82" width="12" height="4" rx="2" fill="#111"/></svg>
     <div class="soon" aria-hidden="true"><span>COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★ COMING SOON ★&nbsp;</span></div>
-    <span class="go live"><i></i>Coming soon</span>
+    <span class="go live"><i></i><span data-i18n="soon">Coming soon</span></span>
   </div>
   <div class="door cl" aria-label="BRANTSY clothing, coming soon">
     <span class="tape">CLOTHING</span>
     <h2 class="mk">Wear the brand</h2>
-    <p>A BRANTSY clothing line. In the works.</p>
+    <p data-i18n="clothing_p">A BRANTSY clothing line. In the works.</p>
     <svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path d="M36 14 18 22 6 46l14 7 6-10v49h52V43l6 10 14-7-12-24-18-8c-2 8-8 12-14 12s-12-4-14-12z" fill="#111" transform="translate(4 4)"/><path d="M36 14 18 22 6 46l14 7 6-10v49h52V43l6 10 14-7-12-24-18-8c-2 8-8 12-14 12s-12-4-14-12z" fill="#f6ecd6" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M58 50 46 68h7l-4 14 14-20h-8z" fill="#d42a1c" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>
-    <span class="go live"><i></i>Coming soon</span>
+    <span class="go live"><i></i><span data-i18n="soon">Coming soon</span></span>
   </div>
   <div class="door pr" aria-label="BRANTSY Production, page coming soon">
     <svg class="bolt" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 6 56h20L16 98 54 38H33z" fill="#111"/></svg>
     <span class="tape">PRODUCTION</span>
     <h2 class="mk">Films &amp; reels</h2>
-    <p>Short films, reels and apps under the BRANTSY name.</p>
-    <span class="go">Page coming soon</span>
+    <p data-i18n="films_p">Short films, reels and apps under the BRANTSY name.</p>
+    <span class="go" data-i18n="page_soon">Page coming soon</span>
   </div>
  </div></div>
 </section>
@@ -133,8 +137,9 @@ a{color:inherit}
 <style>
 footer{border-top:4px solid var(--ink);padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-family:var(--mark);font-size:16px;letter-spacing:.04em;text-transform:uppercase}
 </style>
-<footer class="band"><span>© 2026 BRANTSY · Tbilisi</span><span>brantsy.com · <a href="privacy.html">Privacy</a> · <a href="#" data-consent>Cookie settings</a></span></footer>
+<footer class="band"><span data-i18n="copy">© 2026 BRANTSY · Tbilisi</span><span>brantsy.com · <a href="privacy.html" data-i18n="privacy">Privacy</a> · <a href="#" data-consent data-i18n="cookie_settings">Cookie settings</a></span></footer>
 
+<script src="js/i18n.js?v=1"></script>
 <script src="js/config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="js/site.js?v=6"></script>

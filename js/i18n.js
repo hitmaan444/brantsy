@@ -1,0 +1,98 @@
+// English / Georgian switch for the BRANTSY pages.
+// Text marked data-i18n="key" switches language; the big hand-drawn lettering stays in English.
+// The choice is kept under "brantsy_lang" ("en" or "ka"), shared with the BRANTSY Studio site.
+(function () {
+  const KEY = 'brantsy_lang';
+  const KA = {
+    // main page
+    tbilisi: 'თბილისი',
+    scroll: 'ჩამოსქროლე ↓',
+    studio_p: 'სქროლზე მოძრავი ვებსაიტები თბილისის ბიზნესებისთვის.',
+    enter: 'შესვლა →',
+    apps_p: 'მალე App Store-ზე.',
+    soon: 'მალე',
+    clothing_p: 'BRANTSY-ის ტანსაცმლის ხაზი. მზადდება.',
+    films_p: 'მოკლემეტრაჟიანი ფილმები, რილსები და აპები BRANTSY-ის სახელით.',
+    page_soon: 'გვერდი მალე დაემატება',
+    copy: '© 2026 BRANTSY · თბილისი',
+    privacy: 'კონფიდენციალურობა',
+    cookie_settings: 'ქუქი-ფაილების პარამეტრები',
+    // cookie pill
+    pill: '🍪 ქუქი?',
+    pill_no: 'არა',
+    pill_ok: 'კარგი',
+    pill_label: 'ქუქი-ფაილები და ვიზიტების სტატისტიკა',
+    // privacy page
+    p_title: 'კონფიდენციალურობა და ქუქი-ფაილები · BRANTSY',
+    p_h1: 'კონფიდენციალურობა და ქუქი-ფაილები',
+    p_intro: 'ეს გვერდი განმარტავს, რას ითვლის BRANTSY თქვენი ვიზიტისას, რატომ და როგორ შეგიძლიათ უარის თქმა. ის ეხება BRANTSY-ის ორივე საიტს: მთავარ BRANTSY გვერდს და BRANTSY Studio-ს საიტს.',
+    p_your: 'თქვენი არჩევანი:',
+    p_checking: 'მოწმდება…',
+    p_accept: 'დათვლაზე თანხმობა',
+    p_decline: 'დათვლაზე უარი',
+    p_h_counted: 'რა ითვლება',
+    p_c1: 'რომელ გვერდებს ხსნით და რომელ ბმულებსა თუ ღილაკებს აჭერთ',
+    p_c2: 'რამდენად ქვემოთ ჩამოდიხართ გვერდზე და რამდენ ხანს რჩება ის გახსნილი',
+    p_c3: 'საიდან მოხვედით, მაგალითად Facebook-ის რეკლამიდან ან სხვა საიტიდან',
+    p_c4: 'თქვენი ბრაუზერი ან აპი, სისტემა, მოწყობილობის ტიპი (მაგალითად iPhone ან Samsung-ის მოდელი), ეკრანის ზომა, ენა და დროის სარტყელი',
+    p_c5: 'თქვენი ქვეყანა, რომელიც ვიზიტის შენახვისას კავშირის მიხედვით დგინდება',
+    p_h_why: 'რატომ',
+    p_why: 'რომ ჩანდეს, რომელ რეკლამებსა და გვერდებს მოჰყავს ხალხი, რას ათვალიერებენ და რომელ ტელეფონებსა და ეკრანებს უნდა მოერგოს დიზაინი. არაფერი გამოიყენება რეკლამისთვის და არაფერი იყიდება.',
+    p_h_not: 'რა არ ითვლება',
+    p_n1: 'არც სახელები, ელფოსტა ან ტელეფონის ნომრები, თუ თავად არ ჩაწერთ მათ საკონტაქტო ფორმაში',
+    p_n2: 'IP მისამართი არ ინახება',
+    p_n3: 'არც სარეკლამო ან თვალთვალის ქუქი-ფაილები',
+    p_h_kept: 'რა ინახება თქვენს ბრაუზერში',
+    p_k1: 'ვიზიტის შემთხვევითი ნომერი, რომელიც მხოლოდ ღია ჩანართში ინახება და მისი დახურვისას ქრება',
+    p_k2: 'თქვენი თანხმობა ან უარი, რომ ბანერმა აღარ გკითხოთ',
+    p_h_where: 'სად ინახება',
+    p_where1: 'ვიზიტების ჩანაწერები და საკონტაქტო ფორმის შეტყობინებები ინახება Supabase-ის მონაცემთა ბაზაში. მათი წაკითხვა მხოლოდ საიტის მფლობელს შეუძლია, სისტემაში შესვლის შემდეგ.',
+    p_where2: 'როგორც საიტების უმეტესობა, ეს გვერდებიც შრიფტებს Google Fonts-იდან და კოდს jsDelivr-იდან ტვირთავს. ეს სერვისები ხედავენ თქვენს კავშირს, როცა ბრაუზერი ფაილებს იწერს.',
+    p_h_choice: 'თქვენი არჩევანი',
+    p_choice: 'არაფერი ითვლება, სანამ კუთხეში პატარა ღილაკზე „ქუქი?“ არ დააჭერთ <b>კარგი</b>-ს, ან ზემოთ <b>დათვლაზე თანხმობა</b>-ს. უარის სათქმელად დააჭირეთ იქ <b>არა</b>-ს, ზემოთ <b>დათვლაზე უარი</b>-ს, ან <b>ქუქი-ფაილების პარამეტრებს</b> ორივე საიტის ბოლოში. ამის შემდეგ თქვენი ვიზიტების შესახებ არაფერი იგზავნება. საკონტაქტო ფორმა მაინც მუშაობს.',
+    p_h_q: 'კითხვები',
+    p_q: 'მომწერე Facebook-ზე, BRANTSY Studio-ს გვერდზე.',
+    p_back: '<a href="./">← BRANTSY-ზე დაბრუნება</a> · განახლდა 2026 წლის 22 დეკემბერს',
+    p_now_yes: 'თანხმობა მოცემულია. თქვენი ვიზიტები ანონიმურად ითვლება.',
+    p_now_no: 'უარი ნათქვამია. თქვენი ვიზიტების შესახებ არაფერი იგზავნება.',
+    p_now_none: 'ჯერ არ აგირჩევიათ. სანამ არ დაეთანხმებით, არაფერი ითვლება.'
+  };
+  const read = () => { try { return localStorage.getItem(KEY) === 'ka' ? 'ka' : 'en' } catch (e) { return 'en' } };
+  let lang = read();
+  const orig = new WeakMap(), origLabel = new WeakMap();
+
+  function apply(root) {
+    root = root || document;
+    root.querySelectorAll('[data-i18n]').forEach(el => {
+      if (!orig.has(el)) orig.set(el, el.innerHTML);
+      const t = lang === 'ka' ? KA[el.dataset.i18n] : null;
+      el.innerHTML = t || orig.get(el); // only our own fixed text goes in here
+    });
+    root.querySelectorAll('[data-i18n-label]').forEach(el => {
+      if (!origLabel.has(el)) origLabel.set(el, el.getAttribute('aria-label') || '');
+      const t = lang === 'ka' ? KA[el.dataset.i18nLabel] : null;
+      el.setAttribute('aria-label', t || origLabel.get(el));
+    });
+    document.documentElement.lang = lang;
+    document.documentElement.classList.toggle('ka', lang === 'ka');
+    document.querySelectorAll('[data-lang-switch] button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  }
+  function set(l) {
+    lang = l === 'ka' ? 'ka' : 'en';
+    try { localStorage.setItem(KEY, lang) } catch (e) {}
+    apply();
+    dispatchEvent(new CustomEvent('brlang', { detail: lang }));
+  }
+  // the EN / KA switch, wherever the page has a [data-lang-switch] holder
+  document.querySelectorAll('[data-lang-switch]').forEach(h => {
+    h.setAttribute('role', 'group');
+    h.setAttribute('aria-label', 'Language');
+    h.innerHTML = '<button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ka" lang="ka">ქარ</button>';
+    h.querySelectorAll('button').forEach(b => b.addEventListener('click', () => set(b.dataset.lang)));
+  });
+  // another tab or the Studio site changed it
+  addEventListener('storage', e => { if (e.key === KEY) { lang = read(); apply(); dispatchEvent(new CustomEvent('brlang', { detail: lang })) } });
+
+  window.BR_I18N = { apply, set, lang: () => lang, t: (k, en) => (lang === 'ka' && KA[k]) || en };
+  apply();
+})();
