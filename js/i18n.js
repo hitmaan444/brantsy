@@ -58,6 +58,7 @@
     p_now_no: 'უარი ნათქვამია. თქვენი ვიზიტების შესახებ არაფერი იგზავნება.',
     p_now_none: 'ჯერ არ აგირჩევიათ. სანამ არ დაეთანხმებით, არაფერი ითვლება.'
   };
+  try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'ka' || q === 'en') localStorage.setItem(KEY, q) } catch (e) {}
   const read = () => { try { return localStorage.getItem(KEY) === 'ka' ? 'ka' : 'en' } catch (e) { return 'en' } };
   let lang = read();
   const orig = new WeakMap(), origLabel = new WeakMap();
@@ -93,6 +94,9 @@
   });
   // another tab or the Studio site changed it
   addEventListener('storage', e => { if (e.key === KEY) { lang = read(); apply(); dispatchEvent(new CustomEvent('brlang', { detail: lang })) } });
+
+  // Language follows the visitor between brantsy.com and studio.brantsy.com (different addresses keep separate storage)
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;try{const u=new URL(a.href);if(u.host!==location.host&&/(^|\.)brantsy\.com$/.test(u.hostname)){u.searchParams.set('lang',lang);a.href=u.href}}catch(err){}},true);
 
   window.BR_I18N = { apply, set, lang: () => lang, t: (k, en) => (lang === 'ka' && KA[k]) || en };
   apply();
