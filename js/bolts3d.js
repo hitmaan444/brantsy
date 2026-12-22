@@ -1,0 +1,141 @@
+// Every BRANTSY lightning bolt on the page as a real 3D bolt.
+// One WebGL canvas over the page draws all of them, each on top of its flat SVG,
+// so the layout, scroll animation and sliding boxes stay as they are.
+// Bolts float, catch a blue glint and tilt with the mouse; on phones a finger drag
+// on a hero bolt tilts them, and on iPhone a tap on a hero bolt asks to use motion.
+// If 3D can't run, the flat bolts stay. Add ?b3d to the address to see a status line.
+const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svgs = [...document.querySelectorAll('svg.bolt')];
+if (!rm && svgs.length) start();
+
+async function start() {
+  try {
+    const T = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js');
+    const R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    R.outputColorSpace = T.SRGBColorSpace;
+    R.setClearColor(0x000000, 0);
+    R.autoClear = false;
+    const cv = R.domElement;
+    cv.id = 'b3d';
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); off('context lost') });
+    cv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cv);
+
+    // shared bolt shape (same outline as the SVG), centred
+    const P = [[38, 2], [6, 56], [26, 56], [16, 98], [54, 38], [33, 38]], sh = new T.Shape();
+    P.forEach(([x, y], i) => i ? sh.lineTo(x - 30, 50 - y) : sh.moveTo(x - 30, 50 - y));
+    sh.closePath();
+    const G = new T.ExtrudeGeometry(sh, { depth: 9, bevelEnabled: true, bevelThickness: 2.2, bevelSize: 1.6, bevelSegments: 3 });
+    G.center();
+
+    const S = new T.Scene();
+    S.add(new T.AmbientLight(0xffffff, .75));
+    const key = new T.DirectionalLight(0xffffff, 2.2); key.position.set(40, 60, 90); S.add(key);
+    const glint = new T.PointLight(0x8fd0ff, 900, 0, 1.6); glint.position.set(-40, 20, 60); S.add(glint);
+    const C = new T.PerspectiveCamera(30, 1, 1, 2000);
+    const TAN = Math.tan(15 * Math.PI / 180);
+
+    const col = v => new T.Color(v || '#111');
+    const bolts = svgs.map((el, i) => {
+      const paths = el.querySelectorAll('path'), main = paths[paths.length - 1];
+      const fill = main.getAttribute('fill'), stroke = main.getAttribute('stroke');
+      const g = new T.Group(); g.visible = false; S.add(g);
+      const dark = /^#1{3,6}$/i.test(fill || '');
+      g.add(new T.Mesh(G, new T.MeshPhysicalMaterial({
+        color: col(fill), roughness: dark ? .25 : .32, metalness: .05, clearcoat: 1, clearcoatRoughness: .15,
+        sheen: dark ? 0 : .4, sheenColor: 0x8fd0ff
+      })));
+      if (stroke) { const o = new T.Mesh(G, new T.MeshBasicMaterial({ color: col(stroke), side: T.BackSide })); o.scale.setScalar(1.07); g.add(o) }
+      if (paths.length > 1) { const e = new T.Mesh(G, new T.MeshStandardMaterial({ color: col(paths[0].getAttribute('fill')), roughness: .5 })); e.position.set(4, -5, -9); g.add(e) }
+      return {
+        el, g, z: +el.dataset.z || 1, ph: i * 1.7,
+        clip: el.closest('.door') || el.closest('.st') || document.documentElement,
+        host: el.closest('[data-s]')
+      };
+    });
+
+    // canvas covers the window
+    const size = () => R.setSize(innerWidth, innerHeight);
+    size(); addEventListener('resize', size);
+
+    // tilt: mouse on computers, finger drag or phone motion on phones
+    let tx = 0, ty = 0, rx = 0, ry = 0;
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { tx = (e.clientY / innerHeight - .5) * .9; ty = (e.clientX / innerWidth - .5) * 1.3 } }, { passive: true });
+    const hero = svgs.filter(el => el.closest('#hero'));
+    let sx = 0, sy = 0;
+    hero.forEach(el => {
+      el.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY });
+      el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' && e.buttons) { ty = (e.clientX - sx) / 60; tx = (e.clientY - sy) / 80 } }, { passive: true });
+    });
+    const tilt = e => { if (e.gamma == null) return; ty = Math.max(-1, Math.min(1, e.gamma / 30)); tx = Math.max(-.8, Math.min(.8, (e.beta - 45) / 40)) };
+    const DOE = window.DeviceOrientationEvent;
+    if (DOE && typeof DOE.requestPermission === 'function') { // iPhone: ask only when a hero bolt is tapped
+      let asked = false;
+      hero.forEach(el => el.addEventListener('click', () => {
+        if (asked) return; asked = true;
+        DOE.requestPermission().then(r => { if (r === 'granted') addEventListener('deviceorientation', tilt) }).catch(() => {});
+      }));
+    } else if (DOE && matchMedia('(pointer: coarse)').matches) addEventListener('deviceorientation', tilt);
+
+    const t0 = performance.now();
+    let raf = 0;
+    const off = err => { cancelAnimationFrame(raf); cv.remove(); document.documentElement.classList.remove('has3d'); say('3D off: ' + (err && err.message || err)) };
+    function loop(now) {
+      raf = 0;
+      if (document.hidden) return;
+      try { draw(now) } catch (err) { off(err); return }
+      raf = requestAnimationFrame(loop);
+    }
+    function draw(now) {
+      const t = (now - t0) / 1000, W = innerWidth, H = innerHeight;
+      rx += (tx - rx) * .08; ry += (ty - ry) * .08;
+      glint.position.x = -40 + Math.sin(t * .8) * 70; glint.position.y = 20 + Math.cos(t * .6) * 30;
+      R.setScissorTest(false); R.clear();
+      R.setScissorTest(true);
+      for (const b of bolts) {
+        const r = b.el.getBoundingClientRect();
+        const oh = parseFloat(getComputedStyle(b.el).height) || 0;
+        if (!oh || r.bottom < -oh || r.top > H + oh || r.right < -oh || r.left > W + oh) continue;
+        const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+        const side = oh * b.z * 1.7;
+        // clip to the box or stage the bolt lives in
+        const c = b.clip.getBoundingClientRect();
+        const L = Math.max(cx - side / 2, c.left, 0), Rt = Math.min(cx + side / 2, c.right, W);
+        const Tp = Math.max(cy - side / 2, c.top, 0), Bt = Math.min(cy + side / 2, c.bottom, H);
+        if (Rt <= L || Bt <= Tp) continue;
+        // the SVG's own CSS rotation
+        const m = getComputedStyle(b.el).transform; let ang = 0;
+        if (m && m !== 'none') { const v = m.match(/-?[\d.e]+/g).map(Number); ang = Math.atan2(v[1], v[0]) }
+        const p = b.host ? +b.host.style.getPropertyValue('--p') || 0 : 0;
+        const q = t + b.ph;
+        b.g.visible = true;
+        b.g.rotation.set(rx + Math.sin(q * .9) * .08, ry + Math.sin(q * .6) * .25 + p * 1.2, -ang + Math.sin(q * .7) * .05);
+        b.g.position.y = Math.sin(q * 1.3) * 2.5;
+        // camera framing: 100 bolt units = the SVG's height on screen
+        const units = 170; // side = 1.7 x the bolt's drawn height
+        C.aspect = 1; C.position.set(0, 0, units / (2 * TAN)); C.updateProjectionMatrix();
+        R.setViewport(cx - side / 2, H - (cy + side / 2), side, side);
+        R.setScissor(L, H - Bt, Rt - L, Bt - Tp);
+        R.render(S, C);
+        b.g.visible = false;
+      }
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf) raf = requestAnimationFrame(loop) });
+    raf = requestAnimationFrame(loop);
+    document.documentElement.classList.add('has3d');
+    say('3D on: ' + bolts.length + ' bolts');
+  } catch (err) {
+    document.getElementById('b3d')?.remove();
+    document.documentElement.classList.remove('has3d');
+    say('3D off: ' + (err && err.message || err));
+  }
+}
+
+function say(m) {
+  if (!/[?&]b3d/.test(location.search)) return;
+  const d = document.createElement('p');
+  d.textContent = m; d.setAttribute('role', 'status');
+  d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;background:#111;color:#fff;padding:6px 10px;font:14px monospace';
+  document.body.appendChild(d);
+}
