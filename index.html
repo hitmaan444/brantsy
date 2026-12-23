@@ -240,7 +240,7 @@ let q=0;const on=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;tick()})}};
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){fit();addEventListener('scroll',on,{passive:true});let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;fit();on()}});addEventListener('load',()=>{fit();tick()});document.fonts&&document.fonts.ready.then(()=>{fit();tick()});tick();mob.addEventListener&&mob.addEventListener('change',()=>{fit();tick()})}else swiped()
 }
 </script>
-<script type="module" src="js/bolts3d.js?v=3"></script>
+<script type="module" src="js/bolts3d.js?v=4"></script>
 <script>/* Clean address: drop /index.html and ?lang once the page has read them */try{var u=new URL(location.href),c=0;if(/\/index\.html$/.test(u.pathname)){u.pathname=u.pathname.replace(/index\.html$/,'');c=1}if(u.searchParams.has('lang')){u.searchParams.delete('lang');c=1}if(c)history.replaceState(history.state,'',u.pathname+u.search+u.hash)}catch(e){}</script>
 </body>
 </html>

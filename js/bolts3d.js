@@ -170,6 +170,10 @@ function phones(T, R, S, C, TAN, glint, bolts) {
     if (DOE && typeof DOE.requestPermission === 'function') lead.c.addEventListener('click', () => DOE.requestPermission().then(r => { if (r === 'granted') addEventListener('deviceorientation', tilt) }).catch(() => {}), { once: true });
     else if (DOE) addEventListener('deviceorientation', tilt);
   }
+  // prepare every bolt's look up front, so the first sight of a new bolt doesn't stall the scroll
+  for (const b of items) b.g.visible = true;
+  try { R.compile(S, C) } catch (e) {}
+  for (const b of items) b.g.visible = false;
   let raf = 0, last = 0;
   const t0 = performance.now();
   const go = () => { if (!raf && !document.hidden && items.some(i => i.seen)) raf = requestAnimationFrame(loop) };
