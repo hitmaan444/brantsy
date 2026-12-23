@@ -44,12 +44,13 @@ button{font:700 15px system-ui,-apple-system,sans-serif;border-radius:999px;padd
 <ul>
 <li data-i18n="p_n1">No names, emails or phone numbers, unless you type them into the contact form yourself</li>
 <li data-i18n="p_n2">No IP address is stored</li>
-<li data-i18n="p_n3">No advertising or tracking cookies</li>
+<li data-i18n="p_n3">No advertising cookies</li>
 </ul>
 
 <h2 data-i18n="p_h_kept">What is kept in your browser</h2>
 <ul>
 <li data-i18n="p_k1">A random visit number, kept only in the open tab and gone when you close it</li>
+<li data-i18n="p_k1b">A random visitor number, kept only after you tap Accept, for up to 2 years and shared by both BRANTSY sites, so a return visit isn't counted as a new person. Decline removes it</li>
 <li data-i18n="p_k2">Your Accept or Decline choice, so the banner doesn't ask again</li>
 </ul>
 
@@ -73,7 +74,7 @@ button{font:700 15px system-ui,-apple-system,sans-serif;border-radius:999px;padd
  const T=(k,e)=>window.BR_I18N?BR_I18N.t(k,e):e;
  const show=()=>{const c=get();now.textContent=c==='yes'?T('p_now_yes','Accepted. Your visits are counted anonymously.'):c==='no'?T('p_now_no','Declined. Nothing about your visits is sent.'):T('p_now_none','Not chosen yet. Nothing is counted until you accept.')};
  addEventListener('brlang',show);
- document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('br_consent',b.dataset.c);if(/(^|\.)brantsy\.com$/.test(location.hostname))document.cookie='br_consent='+b.dataset.c+'; domain=brantsy.com; path=/; max-age=31536000; SameSite=Lax; Secure';if(b.dataset.c==='no'){sessionStorage.removeItem('br_sid');sessionStorage.removeItem('br_utm')}}catch(e){}show()});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('br_consent',b.dataset.c);if(/(^|\.)brantsy\.com$/.test(location.hostname))document.cookie='br_consent='+b.dataset.c+'; domain=brantsy.com; path=/; max-age=31536000; SameSite=Lax; Secure';if(b.dataset.c==='no'){sessionStorage.removeItem('br_sid');sessionStorage.removeItem('br_utm');localStorage.removeItem('br_vid');if(/(^|\.)brantsy\.com$/.test(location.hostname))document.cookie='br_vid=; domain=brantsy.com; path=/; max-age=0; SameSite=Lax; Secure'}}catch(e){}show()});
  show();
 })();
 </script>
