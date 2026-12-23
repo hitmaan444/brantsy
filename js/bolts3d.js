@@ -13,7 +13,7 @@ if (!rm && svgs.length) start();
 async function start() {
   try {
     const T = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js');
-    const R = new T.WebGLRenderer({ antialias: !mob, alpha: true, powerPreference: 'low-power' });
+    const R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
     R.setPixelRatio(Math.min(devicePixelRatio || 1, mob ? 1.5 : 2));
     R.outputColorSpace = T.SRGBColorSpace;
     R.setClearColor(0x000000, 0);
@@ -22,7 +22,6 @@ async function start() {
     cv.id = 'b3d';
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); off('context lost') });
     cv.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(cv);
 
     // shared bolt shape (same outline as the SVG), centred
     const P = [[38, 2], [6, 56], [26, 56], [16, 98], [54, 38], [33, 38]], sh = new T.Shape();
@@ -57,7 +56,10 @@ async function start() {
       };
     });
 
-    // canvas covers the window
+    if (mob) { phones(T, R, S, C, TAN, glint, bolts); return }
+
+    // computers: one canvas covers the window
+    document.body.appendChild(cv);
     // bolt heights only change with the window size, so read them here and not on every frame
     const size = () => { R.setSize(innerWidth, innerHeight); for (const b of bolts) b.oh = parseFloat(getComputedStyle(b.el).height) || 0 };
     size(); addEventListener('resize', size); addEventListener('load', size);
@@ -138,6 +140,64 @@ async function start() {
     document.documentElement.classList.remove('has3d');
     say('3D off: ' + (err && err.message || err));
   }
+}
+
+// Phones: each bolt gets its own small canvas in the page, in the bolt's own place, so it scrolls
+// with the page by itself (no full-window layer redrawn on every frame) and floats 30 times a second.
+function phones(T, R, S, C, TAN, glint, bolts) {
+  const N = 448; // pixels of each bolt picture
+  R.setPixelRatio(1); R.setSize(N, N, false);
+  C.aspect = 1; C.position.set(0, 0, 170 / (2 * TAN)); C.updateProjectionMatrix();
+  const st = document.createElement('style');
+  // the canvas is 1.7 times the bolt's height, square, centred on the bolt's own box
+  st.textContent = 'canvas.b3{--s:calc(var(--w,80px)*2.8333*var(--z,1));width:var(--s);height:var(--s);margin:calc((var(--s) - var(--w,80px)*1.6667)/-2) calc((var(--s) - var(--w,80px))/-2)}.has3d canvas.b3{opacity:1}';
+  document.head.appendChild(st);
+  const items = bolts.map(b => {
+    const c = document.createElement('canvas'); c.width = c.height = N;
+    c.setAttribute('aria-hidden', 'true'); c.setAttribute('class', b.el.getAttribute('class') + ' b3');
+    c.style.setProperty('--z', b.z);
+    b.el.after(c); b.el.style.display = 'none';
+    return { ...b, c, x: c.getContext('2d'), seen: false };
+  });
+  let tx = 0, ty = 0, rx = 0, ry = 0;
+  const lead = items.find(i => i.c.matches('#hero .bolt'));
+  if (lead) {
+    let sx = 0, sy = 0;
+    lead.c.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY });
+    lead.c.addEventListener('pointermove', e => { if (e.buttons) { ty = (e.clientX - sx) / 60; tx = (e.clientY - sy) / 80 } }, { passive: true });
+    const DOE = window.DeviceOrientationEvent;
+    const tilt = e => { if (e.gamma == null) return; ty = Math.max(-1, Math.min(1, e.gamma / 30)); tx = Math.max(-.8, Math.min(.8, (e.beta - 45) / 40)) };
+    if (DOE && typeof DOE.requestPermission === 'function') lead.c.addEventListener('click', () => DOE.requestPermission().then(r => { if (r === 'granted') addEventListener('deviceorientation', tilt) }).catch(() => {}), { once: true });
+    else if (DOE) addEventListener('deviceorientation', tilt);
+  }
+  let raf = 0, last = 0;
+  const t0 = performance.now();
+  const go = () => { if (!raf && !document.hidden && items.some(i => i.seen)) raf = requestAnimationFrame(loop) };
+  const io = new IntersectionObserver(es => { for (const e of es) { const it = items.find(i => i.c === e.target); if (it) it.seen = e.isIntersecting } go() });
+  items.forEach(i => io.observe(i.c));
+  document.addEventListener('visibilitychange', go);
+  function loop(now) {
+    raf = 0;
+    if (document.hidden) return;
+    if (now - last < 32) { raf = requestAnimationFrame(loop); return }
+    last = now;
+    const t = (now - t0) / 1000; let any = false;
+    rx += (tx - rx) * .15; ry += (ty - ry) * .15;
+    glint.position.x = -40 + Math.sin(t * .8) * 70; glint.position.y = 20 + Math.cos(t * .6) * 30;
+    for (const it of items) {
+      if (!it.seen) continue; any = true;
+      const p = it.host ? +it.host.style.getPropertyValue('--p') || 0 : 0, q = t + it.ph;
+      for (const b of items) b.g.visible = b === it;
+      it.g.rotation.set(rx + Math.sin(q * .9) * .08, ry + Math.sin(q * .6) * .25 + p * 1.2, Math.sin(q * .7) * .05);
+      it.g.position.y = Math.sin(q * 1.3) * 2.5;
+      R.setScissorTest(false); R.clear(); R.render(S, C);
+      it.x.clearRect(0, 0, N, N); it.x.drawImage(R.domElement, 0, 0);
+    }
+    if (any) raf = requestAnimationFrame(loop);
+  }
+  go();
+  document.documentElement.classList.add('has3d');
+  say('3D on (phone): ' + items.length + ' bolts');
 }
 
 function say(m) {
