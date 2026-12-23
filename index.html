@@ -82,7 +82,7 @@ a{color:inherit}
 .lang button{font:800 11px/1 Archivo,system-ui,sans-serif;letter-spacing:.06em;padding:6px 9px;min-height:28px;background:var(--ink);color:var(--cream);border:0;cursor:pointer;text-transform:none}
 .lang button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
 #top span{font-family:var(--mark);font-size:17px;letter-spacing:.04em;text-transform:uppercase}
-#bar{position:fixed;left:0;top:0;height:4px;background:var(--blue);width:calc(var(--g,0)*100%);z-index:10}
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--blue);width:100%;transform:scaleX(var(--g,0));transform-origin:0 50%;z-index:10}
 </style>
 <div id="bar"></div>
 <header id="top" class="band"><b class="mk">BRANTSY</b><span><span data-i18n="tbilisi">Tbilisi</span><span class="lang" data-lang-switch></span></span></header>
@@ -240,7 +240,7 @@ let q=0;const on=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;tick()})}};
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){fit();addEventListener('scroll',on,{passive:true});let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;fit();on()}});addEventListener('load',()=>{fit();tick()});document.fonts&&document.fonts.ready.then(()=>{fit();tick()});tick();mob.addEventListener&&mob.addEventListener('change',()=>{fit();tick()})}else swiped()
 }
 </script>
-<script type="module" src="js/bolts3d.js?v=1"></script>
+<script type="module" src="js/bolts3d.js?v=2"></script>
 <script>/* Clean address: drop /index.html and ?lang once the page has read them */try{var u=new URL(location.href),c=0;if(/\/index\.html$/.test(u.pathname)){u.pathname=u.pathname.replace(/index\.html$/,'');c=1}if(u.searchParams.has('lang')){u.searchParams.delete('lang');c=1}if(c)history.replaceState(history.state,'',u.pathname+u.search+u.hash)}catch(e){}</script>
 </body>
 </html>

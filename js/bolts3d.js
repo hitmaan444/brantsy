@@ -6,13 +6,15 @@
 // If 3D can't run, the flat bolts stay. Add ?b3d to the address to see a status line.
 const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const svgs = [...document.querySelectorAll('svg.bolt')];
+// Phones: no extra smoothing pass, fewer pixels and at most 60 frames a second, so scrolling stays smooth
+const mob = matchMedia('(hover:none),(max-width:899px)').matches;
 if (!rm && svgs.length) start();
 
 async function start() {
   try {
     const T = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js');
-    const R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
-    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    const R = new T.WebGLRenderer({ antialias: !mob, alpha: true, powerPreference: 'low-power' });
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, mob ? 1.5 : 2));
     R.outputColorSpace = T.SRGBColorSpace;
     R.setClearColor(0x000000, 0);
     R.autoClear = false;
@@ -56,8 +58,9 @@ async function start() {
     });
 
     // canvas covers the window
-    const size = () => R.setSize(innerWidth, innerHeight);
-    size(); addEventListener('resize', size);
+    // bolt heights only change with the window size, so read them here and not on every frame
+    const size = () => { R.setSize(innerWidth, innerHeight); for (const b of bolts) b.oh = parseFloat(getComputedStyle(b.el).height) || 0 };
+    size(); addEventListener('resize', size); addEventListener('load', size);
 
     // tilt: mouse on computers, finger drag or phone motion on phones
     let tx = 0, ty = 0, rx = 0, ry = 0;
@@ -79,11 +82,13 @@ async function start() {
     } else if (DOE && matchMedia('(pointer: coarse)').matches) addEventListener('deviceorientation', tilt);
 
     const t0 = performance.now();
-    let raf = 0;
+    let raf = 0, last = 0, empty = false;
     const off = err => { cancelAnimationFrame(raf); cv.remove(); document.documentElement.classList.remove('has3d'); say('3D off: ' + (err && err.message || err)) };
     function loop(now) {
       raf = 0;
       if (document.hidden) return;
+      if (now - last < 15) { raf = requestAnimationFrame(loop); return }
+      last = now;
       try { draw(now) } catch (err) { off(err); return }
       raf = requestAnimationFrame(loop);
     }
@@ -91,11 +96,14 @@ async function start() {
       const t = (now - t0) / 1000, W = innerWidth, H = innerHeight;
       rx += (tx - rx) * .08; ry += (ty - ry) * .08;
       glint.position.x = -40 + Math.sin(t * .8) * 70; glint.position.y = 20 + Math.cos(t * .6) * 30;
+      const seen = [];
+      for (const b of bolts) { const r = b.el.getBoundingClientRect(), oh = b.oh; if (oh && !(r.bottom < -oh || r.top > H + oh || r.right < -oh || r.left > W + oh)) seen.push([b, r]) }
+      if (!seen.length && empty) return; // nothing on screen and already cleared
+      empty = !seen.length;
       R.setScissorTest(false); R.clear();
       R.setScissorTest(true);
-      for (const b of bolts) {
-        const r = b.el.getBoundingClientRect();
-        const oh = parseFloat(getComputedStyle(b.el).height) || 0;
+      for (const [b, r] of seen) {
+        const oh = b.oh;
         if (!oh || r.bottom < -oh || r.top > H + oh || r.right < -oh || r.left > W + oh) continue;
         const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
         const side = oh * b.z * 1.7;
