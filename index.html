@@ -94,6 +94,8 @@ a{color:inherit}
 #hero h1{margin:0;font-size:clamp(64px,19vw,300px);font-weight:400;transform:scale(calc(1 + var(--p,0)*.45)) rotate(calc(-4deg + var(--p,0)*5deg));will-change:transform}
 #hero .tape{position:absolute;font-size:clamp(20px,3.4vw,44px);left:50%;top:62%;transform:translateX(-10%) rotate(calc(-6deg + var(--p,0)*14deg))}
 #hero .bolt.a{--w:clamp(60px,11vw,150px);left:6%;top:16%;transform:translateY(calc(var(--p,0)*-8vh)) rotate(calc(-12deg + var(--p,0)*-30deg))}
+/* computers: the big left bolt sits higher and further right, so it doesn't cover the BRANTSY title */
+@media (hover:hover) and (min-width:900px){#hero .bolt.a{left:15%;top:6%}}
 #hero .bolt.b{--w:clamp(50px,8vw,110px);right:8%;bottom:12%;transform:translateY(calc(var(--p,0)*8vh)) rotate(calc(18deg + var(--p,0)*40deg))}
 #hero .bolt.c{--w:clamp(36px,5vw,70px);right:22%;top:18%;transform:translateX(calc(var(--p,0)*6vw)) rotate(8deg)}
 #hero p{position:absolute;bottom:5%;margin:0;font-family:var(--mark);font-size:18px;letter-spacing:.04em;text-transform:uppercase;opacity:calc(1 - var(--p,0)*4)}
