@@ -141,7 +141,7 @@ a{color:inherit}
 .door:hover,.door:focus-visible{transform:translate(-4px,-4px);box-shadow:14px 14px 0 var(--ink);outline:none}
 .door.s{background:var(--ink)}
 .door.pr{background:var(--cream);color:var(--ink)}
-/* Interiors: coming soon; opens only in the owner's own browser */
+/* Interiors: the box opens the coming soon page */
 .door.in{background:#7d1409;color:var(--cream)}
 .door.in .tape{background:var(--cream);color:var(--ink)}
 .door.in .pic{right:auto;top:auto;left:clamp(22px,4vw,44px);bottom:clamp(18px,3vw,36px);width:clamp(84px,10vw,130px);transform:rotate(-4deg)}
@@ -178,13 +178,13 @@ a{color:inherit}
     <p data-i18n="studio_p">Scroll-animated websites for Tbilisi businesses.</p>
     <span class="go" data-i18n="enter">Enter →</span>
   </a>
-  <div class="door in" id="interiors" aria-label="BRANTSY Interiors, coming soon">
+  <a class="door in" id="interiors" href="/interiors/" data-track="hub:interiors" aria-label="BRANTSY Interiors, coming soon">
     <span class="tape">INTERIORS</span>
     <h2 class="mk">Your plan in 3D</h2>
     <p data-i18n="int_p">Upload your floor plan. Get a first interior idea for your home.</p>
     <svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="88" height="88" fill="#111"/><rect x="4" y="4" width="88" height="88" fill="#f6ecd6" stroke="#111" stroke-width="5"/><path d="M4 52h30M50 52h42M56 4v24M56 42v10M40 92V66" fill="none" stroke="#111" stroke-width="5"/><rect x="12" y="12" width="26" height="14" rx="2" fill="#8fd0ff" stroke="#111" stroke-width="3"/><rect x="66" y="12" width="18" height="24" rx="2" fill="#d42a1c" stroke="#111" stroke-width="3"/><rect x="52" y="74" width="30" height="10" rx="2" fill="#8fd0ff" stroke="#111" stroke-width="3"/></svg>
     <span class="go live"><i></i><span data-i18n="soon">Coming soon</span></span>
-  </div>
+  </a>
   <div class="door ap" aria-label="BRANTSY apps on the App Store, coming soon">
     <span class="tape">APPS</span>
     <h2 class="mk">iPhone apps</h2>
