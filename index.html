@@ -211,6 +211,7 @@ footer{border-top:4px solid var(--ink);padding-block:28px;display:flex;flex-wrap
 <style>.about{margin:0;padding-block:26px 22px;font-size:16px;line-height:1.55;max-width:62ch}</style>
 <p class="about band" data-i18n="about">BRANTSY is a brand from Tbilisi. BRANTSY Studio builds scroll-animated websites for local businesses, and BRANTSY iPhone apps and films are on the way.</p>
 <footer class="band"><span data-i18n="copy">© 2026 BRANTSY · Tbilisi</span><span><a href="https://www.facebook.com/1531522076707051" rel="me noopener" target="_blank">Facebook</a> · <a href="https://www.instagram.com/brantsy.studio/" rel="me noopener" target="_blank">Instagram</a> · <a href="https://www.youtube.com/channel/UC1OQmGcMqycrUhIo3BuoxCg" rel="me noopener" target="_blank">YouTube</a></span></footer>
+<script src="js/swing.js?v=1"></script>
 
 <script>
 /* Interiors test version: it runs only on the owner's computer. Opening brantsy.com/?interiors=on once turns the box into a link in that browser; ?interiors=off turns it back. */
@@ -233,7 +234,7 @@ const sp=()=>{const m=T.scrollWidth-T.clientWidth;return m>0?Math.min(1,Math.max
 doors.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(d.querySelector('.tape')||{}).textContent||'Box '+(i+1));b.onclick=()=>T.scrollTo({left:d.offsetLeft-T.offsetLeft-parseFloat(getComputedStyle(T).scrollPaddingLeft||0),behavior:'smooth'});dots.appendChild(b)});
 const swiped=()=>{if(!mob.matches)return;const p=sp();D.style.setProperty('--p',p.toFixed(4));const n=Math.round(p*(doors.length-1));[...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===n));D.classList.toggle('end',p>.97)};
 let qs=0;T.addEventListener('scroll',()=>{if(!qs){qs=1;requestAnimationFrame(()=>{qs=0;swiped()})}},{passive:true});
-const fit=()=>{root.style.setProperty('--fh',F.offsetHeight+'px');if(mob.matches){D.style.height='';D.style.setProperty('--dist','0px');swiped();return}const dist=Math.max(0,T.scrollWidth-S.clientWidth);D.style.setProperty('--dist',dist+'px');D.style.height=(dist+S.clientHeight)+'px'};
+const fit=()=>{root.style.setProperty('--fh',(F.offsetHeight-(F.querySelector('.bz')?56:0))+'px');if(mob.matches){D.style.height='';D.style.setProperty('--dist','0px');swiped();return}const dist=Math.max(0,T.scrollWidth-S.clientWidth);D.style.setProperty('--dist',dist+'px');D.style.height=(dist+S.clientHeight)+'px'};
 const tick=()=>{const vh=innerHeight;
   for(const e of els){if(e===D&&mob.matches)continue;const r=e.getBoundingClientRect();
     const h=e===D?S.clientHeight:vh;let p=e.dataset.s==='pin'?-r.top/Math.max(1,r.height-h):(vh-r.top)/(vh*.8);
