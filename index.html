@@ -224,10 +224,10 @@ footer{border-top:4px solid var(--ink);padding-block:28px;display:flex;flex-wrap
 (function(){try{var u=new URL(location.href),v=u.searchParams.get('interiors');if(v==='on')localStorage.setItem('brantsy_interiors','1');if(v==='off')localStorage.removeItem('brantsy_interiors');if(v!==null){u.searchParams.delete('interiors');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}
 if(localStorage.getItem('brantsy_interiors')==='1'){var d=document.getElementById('interiors'),a=document.createElement('a');a.id=d.id;a.className=d.className;a.href='http://localhost:8770/';a.setAttribute('data-track','hub:interiors');while(d.firstChild)a.appendChild(d.firstChild);var g=a.querySelector('.go');g.className='go';g.innerHTML='<span data-i18n="enter">Enter →</span>';d.replaceWith(a)}}catch(e){}})();
 </script>
-<script src="js/i18n.js?v=17"></script>
+<script src="js/i18n.js?v=18"></script>
 <script src="js/config.js?v=8"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="js/site.js?v=32"></script>
+<script src="js/site.js?v=33"></script>
 <script>
 {
 const els=[...document.querySelectorAll('[data-s]')],root=document.documentElement;
