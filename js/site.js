@@ -302,17 +302,17 @@
     room();
     note('choice: ' + (v === 'yes' ? 'accepted' : 'declined'));
   }
-  // Shown straight away on a first visit: a clear card with two equal buttons, Decline and Accept.
+  // Shown straight away on a first visit: a clear card with two equal buttons, Don't count me and Count me in.
   // The site stays usable behind it; nothing is counted until Accept.
   function banner() {
     if (document.getElementById('br-privacy')) return;
     let ka = false; try { ka = (window.BR_I18N && window.BR_I18N.lang ? window.BR_I18N.lang() : localStorage.getItem('brantsy_lang')) === 'ka'; } catch (e) {}
     const T = ka ? {
-      h: 'ქუქი-ფაილები?', p: 'ვიზიტებს BRANTSY-ის სამივე საიტზე ვითვლით, სახელების გარეშე, რომ გავიგოთ, რომელი გვერდი და რეკლამა მუშაობს, და მათ Meta-ს (Facebook) ვუზიარებთ ჩვენი რეკლამებისთვის. თქვენი თანხმობის გარეშე არაფერი ითვლება.',
-      more: 'კონფიდენციალურობა', no: 'უარი', yes: 'ვეთანხმები', label: 'ქუქი-ფაილები და ვიზიტების სტატისტიკა'
+      h: 'თქვენც დაგთვალოთ?', p: 'ერთი შეხებით დაეხმარებით პატარა თბილისურ სტუდიას, გაიგოს, რომელი გვერდი და რეკლამა მუშაობს. ვიზიტებს BRANTSY-ის სამივე საიტზე ქუქი-ფაილებით ვითვლით, სახელების გარეშე, და Meta-ს (Facebook) ვუზიარებთ ჩვენი რეკლამებისთვის. თქვენი თანხმობის გარეშე არაფერი ითვლება.',
+      more: 'კონფიდენციალურობა', no: 'არ დამთვალოთ', yes: 'მეც დამთვალეთ', label: 'ქუქი-ფაილები და ვიზიტების სტატისტიკა'
     } : {
-      h: 'Cookies?', p: 'We count visits on all three BRANTSY sites, with no names, to see which pages and ads work, and share them with Meta (Facebook) for our ads. Nothing is counted unless you accept.',
-      more: 'Privacy', no: 'Decline', yes: 'Accept', label: 'Cookies and visit stats'
+      h: 'Can we count you in?', p: 'One tap helps a small Tbilisi studio see which pages and ads work. We use cookies to count visits on all three BRANTSY sites, with no names, and share them with Meta (Facebook) for our ads. Nothing is counted without your yes.',
+      more: 'Privacy', no: 'Don\'t count me', yes: 'Count me in', label: 'Cookies and visit stats'
     };
     if (!document.getElementById('br-privacy-css')) {
       const st = document.createElement('style');
@@ -320,7 +320,7 @@
       st.textContent = '#br-privacy{position:fixed;z-index:9999;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));box-sizing:border-box;background:#111;color:#f6ecd6;border:2px solid #f6ecd6;border-radius:16px;box-shadow:5px 5px 0 #8fd0ff;padding:14px 16px 16px;font:14px/1.45 Archivo,system-ui,-apple-system,sans-serif;letter-spacing:0;text-transform:none;text-align:left;animation:brpin .35s ease-out both}' +
         '#br-privacy h2{margin:0 0 4px;font:400 24px/1.1 "Permanent Marker","Marker Felt",cursive;color:#f6ecd6;letter-spacing:.01em;transform:none;text-shadow:none;-webkit-text-stroke:0}' +
         '#br-privacy p{margin:0 0 12px;font-size:14px;max-width:none;opacity:1;color:#f6ecd6}#br-privacy a{color:#8fd0ff;font-weight:700}' +
-        '#br-privacy .r{display:flex;gap:10px}#br-privacy button{flex:1 1 0;min-height:46px;border-radius:12px;border:2px solid #f6ecd6;font:800 16px/1 Archivo,system-ui,-apple-system,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;color:#111;box-shadow:3px 3px 0 #000}' +
+        '#br-privacy .r{display:flex;flex-wrap:wrap;gap:10px}#br-privacy button{flex:1 1 140px;padding:4px 8px;min-height:46px;border-radius:12px;border:2px solid #f6ecd6;font:800 15px/1.15 Archivo,system-ui,-apple-system,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;color:#111;box-shadow:3px 3px 0 #000}#br-privacy button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}#br-privacy .z{font-style:normal}' +
         '#br-privacy button:focus-visible{outline:3px solid #8fd0ff;outline-offset:2px}#br-privacy [data-c=no]{background:#8fd0ff}#br-privacy [data-c=yes]{background:#f6ecd6}' +
         '@media (min-width:700px){#br-privacy{left:auto;width:420px;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom))}}' +
         '@keyframes brpin{from{transform:translateY(24px);opacity:0}}@media (prefers-reduced-motion:reduce){#br-privacy{animation:none}}';
@@ -332,7 +332,7 @@
     el.setAttribute('aria-labelledby', 'br-privacy-h');
     el.setAttribute('aria-describedby', 'br-privacy-p');
     el.innerHTML = '<h2 id="br-privacy-h">' + T.h + '</h2><p id="br-privacy-p">' + T.p + ' <a href="privacy.html">' + T.more + '</a></p>' +
-      '<div class="r"><button type="button" data-c="no">' + T.no + '</button><button type="button" data-c="yes">' + T.yes + '</button></div>';
+      '<div class="r"><button type="button" data-c="no">' + T.no + '</button><button type="button" data-c="yes"><i class="z" aria-hidden="true">⚡</i> ' + T.yes + '</button></div>';
     el.querySelector('[data-c="yes"]').onclick = () => setConsent('yes');
     el.querySelector('[data-c="no"]').onclick = () => setConsent('no');
     document.body.appendChild(el);
