@@ -26,7 +26,7 @@ button{font:700 15px system-ui,-apple-system,sans-serif;border-radius:999px;padd
 <body><main>
 <div class="top"><span class="lang" data-lang-switch></span></div>
 <h1 data-i18n="p_h1">Privacy and cookies</h1>
-<p data-i18n="p_intro">This page explains what BRANTSY counts when you visit, why, and how to say no. It covers both BRANTSY sites: the main BRANTSY page and the BRANTSY Studio site.</p>
+<p data-i18n="p_intro">This page explains what BRANTSY counts when you visit, why, and how to say no. It covers all three BRANTSY sites: the main BRANTSY page, BRANTSY Studio and BRANTSY Interiors.</p>
 
 <div class="box" id="choice">
 <p><b data-i18n="p_your">Your choice:</b> <span id="now">checking…</span></p>
@@ -55,7 +55,7 @@ button{font:700 15px system-ui,-apple-system,sans-serif;border-radius:999px;padd
 <h2 data-i18n="p_h_kept">What is kept in your browser</h2>
 <ul>
 <li data-i18n="p_k1">A random visit number, kept only in the open tab and gone when you close it</li>
-<li data-i18n="p_k1b">A random visitor number, kept only after you tap Accept, for up to 2 years and shared by both BRANTSY sites, so a return visit isn't counted as a new person. Decline removes it</li>
+<li data-i18n="p_k1b">A random visitor number, kept only after you tap Accept, for up to 2 years and shared by the BRANTSY sites, so a return visit isn't counted as a new person. Decline removes it</li>
 <li data-i18n="p_k2">Your Accept or Decline choice, so the banner doesn't ask again</li>
 </ul>
 
@@ -66,14 +66,14 @@ button{font:700 15px system-ui,-apple-system,sans-serif;border-radius:999px;padd
 
 <h2 data-i18n="p_h_choice">Your choice</h2>
 <p data-i18n="p_choice">Nothing is counted until you tap <b>Accept</b> on the Cookies? card that shows on your first visit, or <b>Accept counting</b> above. To say no, tap <b>Decline</b> there, <b>Decline counting</b> above, or <b>Cookie settings</b> at the bottom of either site. Your choice counts for both sites. After that, nothing about your visits is sent. The contact form still works.</p>
-<p data-i18n="p_inter">interiors.brantsy.com asks its own question at the bottom of the page and counts nothing until you tap <b>Yes</b>. It then counts the same visit details as above, plus whether you signed in for early access, with its own random visitor number kept in your browser until you tap <b>No</b>. It has no Meta Pixel. Declining here also turns counting off there, unless you tap Yes there.</p>
+<p data-i18n="p_inter">interiors.brantsy.com follows an <b>Accept</b> given here or on brantsy.com or the studio site since 30 December 2026. If you have not answered, or accepted before that day, it asks at the bottom of its page and counts nothing until you tap <b>Accept</b> there. It counts the same visit details as above, plus whether you asked for early access, with the same random visitor number, or its own one if you accepted only there. It has no Meta Pixel. <b>Decline</b> there turns counting off for that site. Declining here turns it off there too, unless you tapped Accept there.</p>
 
 <h2 data-i18n="p_h_q">Questions</h2>
 <p data-i18n="p_q">Write to BRANTSY Studio on Facebook.</p>
 
 <p class="k" data-i18n="p_back"><a href="./">← Back to BRANTSY</a> · Updated 30 December 2026</p>
 </main>
-<script src="js/i18n.js?v=14"></script>
+<script src="js/i18n.js?v=15"></script>
 <script>
 (function(){
  const now=document.getElementById('now');
@@ -81,7 +81,7 @@ button{font:700 15px system-ui,-apple-system,sans-serif;border-radius:999px;padd
  const T=(k,e)=>window.BR_I18N?BR_I18N.t(k,e):e;
  const show=()=>{const c=get();now.textContent=c==='yes'?T('p_now_yes','Accepted. Your visits are counted, and Meta Pixel is on.'):c==='no'?T('p_now_no','Declined. Nothing about your visits is sent.'):T('p_now_none','Not chosen yet. Nothing is counted until you accept.')};
  addEventListener('brlang',show);
- document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('br_consent',b.dataset.c);if(/(^|\.)brantsy\.com$/.test(location.hostname))document.cookie='br_consent='+b.dataset.c+'; domain=brantsy.com; path=/; max-age=31536000; SameSite=Lax; Secure';if(b.dataset.c==='no'){sessionStorage.removeItem('br_sid');sessionStorage.removeItem('br_utm');localStorage.removeItem('br_vid');if(/(^|\.)brantsy\.com$/.test(location.hostname))document.cookie='br_vid=; domain=brantsy.com; path=/; max-age=0; SameSite=Lax; Secure'}}catch(e){}show()});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('br_consent',b.dataset.c);if(/(^|\.)brantsy\.com$/.test(location.hostname))document.cookie='br_consent='+b.dataset.c+'; domain=brantsy.com; path=/; max-age=31536000; SameSite=Lax; Secure';if(/(^|\.)brantsy\.com$/.test(location.hostname))document.cookie='br_all='+(b.dataset.c==='yes'?'1':'')+'; domain=brantsy.com; path=/; max-age='+(b.dataset.c==='yes'?31536000:0)+'; SameSite=Lax; Secure';if(b.dataset.c==='no'){sessionStorage.removeItem('br_sid');sessionStorage.removeItem('br_utm');localStorage.removeItem('br_vid');if(/(^|\.)brantsy\.com$/.test(location.hostname))document.cookie='br_vid=; domain=brantsy.com; path=/; max-age=0; SameSite=Lax; Secure'}}catch(e){}show()});
  show();
 })();
 </script>
