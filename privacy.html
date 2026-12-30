@@ -77,7 +77,7 @@ button{font:700 15px system-ui,-apple-system,sans-serif;border-radius:999px;padd
 <script>
 (function(){
  const now=document.getElementById('now');
- const get=()=>{try{return localStorage.getItem('br_consent')}catch(e){return null}};
+ const get=()=>{try{return (/(^|\.)brantsy\.com$/.test(location.hostname)&&(document.cookie.match(/(?:^|; )br_consent=(yes|no)/)||[])[1])||localStorage.getItem('br_consent')}catch(e){return null}};
  const T=(k,e)=>window.BR_I18N?BR_I18N.t(k,e):e;
  const show=()=>{const c=get();now.textContent=c==='yes'?T('p_now_yes','Accepted. Your visits are counted, and Meta Pixel is on.'):c==='no'?T('p_now_no','Declined. Nothing about your visits is sent.'):T('p_now_none','Not chosen yet. Nothing is counted until you accept.')};
  addEventListener('brlang',show);
